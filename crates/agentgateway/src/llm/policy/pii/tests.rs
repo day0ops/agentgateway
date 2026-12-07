@@ -898,3 +898,120 @@ fn test_url_recognizer_trims_long_tail() {
 	let text = format!("https://example.com/{}", ")".repeat(200_000));
 	assert_spans(&recognizer, &[(&text, &["https://example.com/"])]);
 }
+
+#[test]
+fn test_has_context() {
+	let has = |text: &str, matched: &str, term: &str| {
+		let start = text.find(matched).unwrap();
+		context::has_context(
+			text,
+			start,
+			start + matched.len(),
+			&[context::normalize(term)],
+		)
+	};
+	let long_url = format!("https://example.com/{}?aadhaar=123", "a".repeat(300));
+	let glued_before = format!("{}aadhaar 123", "x".repeat(300));
+	let glued_after = format!("123 aadhaar{}", "x".repeat(300));
+	let far_before = format!("tfn {}123", "x ".repeat(100_000));
+	let near_before = format!("{}tfn 123", "x ".repeat(100_000));
+	let cases: &[(&str, &str, bool)] = &[
+		("my tfn is 123", "tfn", true),
+		("my TFN is 123", "tfn", true),
+		("123 is my tfn", "tfn", true),
+		("tfn:123", "tfn", true),
+		("123(tfn)", "tfn", true),
+		("tfn a b c d 123", "tfn", true),
+		("123 a b c d tfn", "tfn", true),
+		("tfn a b c d e 123", "tfn", false),
+		("123 a b c d e tfn", "tfn", false),
+		("stfn 123", "tfn", false),
+		("tfns 123", "tfn", false),
+		("123", "tfn", false),
+		("my tfn is 123", "abn", false),
+		("tfn\n123", "tfn", true),
+		("123\ntfn", "tfn", true),
+		("tax file number: 123", "tax file number", true),
+		("Tax  File\tNumber: 123", "tax file number", true),
+		("tax_file_number=123", "tax file number", true),
+		(r#"{"taxFileNumber":"123"}"#, "tax file number", true),
+		("Tax-File-Number 123", "tax file number", true),
+		("tax file numbers 123", "tax file number", false),
+		("tax number file 123", "tax file number", false),
+		("tax file number a b c 123", "tax file number", false),
+		("customerTfn 123", "tfn", true),
+		("TFNNumber 123", "tfn", true),
+		(r#"{"NHSNumber":"123"}"#, "nhs", true),
+		("NINumber: 123", "ni number", true),
+		("customerTFN 123", "tfn", true),
+		("TFNS 123", "tfn", false),
+		("my e-mail is 123", "e-mail", true),
+		("my re-mail is 123", "e-mail", false),
+		("no. 123", "no.", true),
+		(
+			"numéro d'assurance sociale 123",
+			"numéro d'assurance sociale",
+			true,
+		),
+		("주민등록번호는 123", "주민등록번호", true),
+		("आधार संख्या 123", "आधार", true),
+		(&long_url, "aadhaar", true),
+		(&glued_before, "aadhaar", false),
+		(&glued_after, "aadhaar", false),
+		(&far_before, "tfn", false),
+		(&near_before, "tfn", true),
+	];
+	for (text, term, want) in cases {
+		let shown: String = text.chars().take(60).collect();
+		assert_eq!(
+			has(text, "123", term),
+			*want,
+			"{term:?} near 123 in {shown:?}"
+		);
+	}
+	assert!(!has("x tfn123tfn y", "tfn123tfn", "tfn"));
+}
+
+#[test]
+fn test_normalize_context() {
+	for text in [
+		"taxFileNumber",
+		"tax_file_number",
+		"Tax-File  Number",
+		"TAXFileNumber",
+		" tax\tfile\nnumber ",
+	] {
+		assert_eq!(context::normalize(text), "tax file number", "{text:?}");
+	}
+	assert_eq!(context::normalize("my TFN"), "my tfn");
+}
+
+#[test]
+fn test_pattern_requires_context() {
+	let mut recognizer = PatternRecognizer::new("TEST", vec!["Code".to_string()]);
+	recognizer.add_pattern_with(
+		"test",
+		GROUP,
+		1.0,
+		PatternOptions {
+			requires_context: true,
+			..Default::default()
+		},
+	);
+	assert_spans(
+		&recognizer,
+		&[
+			("my code is 111", &["111"]),
+			("my number is 111", &[]),
+			("codes 111", &[]),
+			("encode 111", &[]),
+			("code 111\nand 222", &["111", "222"]),
+			(&"123 ".repeat(50_000), &[]),
+			(&"123,".repeat(50_000), &[]),
+		],
+	);
+
+	let results = recognizer.recognize(&format!("code,{}", "123,".repeat(50_000)));
+	assert!(!results.is_empty());
+	assert!(results.iter().all(|r| r.end <= 300), "{:?}", results.last());
+}

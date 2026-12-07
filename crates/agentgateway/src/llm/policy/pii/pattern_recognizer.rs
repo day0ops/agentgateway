@@ -1,5 +1,6 @@
 use regex::Regex;
 
+use super::context::{has_context, normalize};
 use super::numeric::{continues_number, extends_digit_groups};
 use super::recognizer::Recognizer;
 use super::recognizer_result::RecognizerResult;
@@ -25,6 +26,8 @@ pub struct PatternOptions {
 	/// Returns false to drop the matched text.
 	pub validator: Option<fn(&str) -> bool>,
 	pub boundary: Boundary,
+	/// Drops the match unless a context term is nearby.
+	pub requires_context: bool,
 }
 
 #[derive(Debug)]
@@ -38,7 +41,6 @@ pub struct Pattern {
 
 pub struct PatternRecognizer {
 	patterns: Vec<Pattern>,
-	#[allow(dead_code)]
 	context: Vec<String>,
 	entity_type: String,
 }
@@ -47,7 +49,7 @@ impl PatternRecognizer {
 	pub fn new(entity_type: &str, context: Vec<String>) -> Self {
 		Self {
 			patterns: Vec::new(),
-			context,
+			context: context.iter().map(|term| normalize(term)).collect(),
 			entity_type: entity_type.to_string(),
 		}
 	}
@@ -81,6 +83,7 @@ impl PatternRecognizer {
 			&& options
 				.validator
 				.is_none_or(|valid| valid(matched.as_str()))
+			&& (!options.requires_context || has_context(text, start, end, &self.context))
 	}
 }
 

@@ -15,6 +15,7 @@ impl CaSinRecognizer {
 		let options = PatternOptions {
 			validator: Some(is_valid_sin),
 			boundary: Boundary::Number,
+			..Default::default()
 		};
 		recognizer.add_pattern_with(
 			"CA_SIN_FORMATTED",

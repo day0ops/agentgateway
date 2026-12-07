@@ -20,6 +20,7 @@ impl UsSsnRecognizer {
 		let options = PatternOptions {
 			validator: Some(is_valid_ssn),
 			boundary: Boundary::Number,
+			..Default::default()
 		};
 		recognizer.add_pattern_with("SSN_UNFORMATTED", r"\b[0-9]{9}\b", 0.05, options);
 		// separators must be the same, `101.25 2028` is not an SSN

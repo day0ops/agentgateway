@@ -8,6 +8,7 @@ use crate::llm::policy::pii::recognizer::Recognizer;
 
 mod ca_sin_recognizer;
 mod checksum;
+mod context;
 mod credit_card_recognizer;
 mod email_recognizer;
 mod numeric;

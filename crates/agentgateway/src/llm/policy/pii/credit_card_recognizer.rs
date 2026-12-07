@@ -29,6 +29,7 @@ impl CreditCardRecognizer {
 			validator: Some(checksum::luhn),
 			// 16-digit float fractions often pass Luhn
 			boundary: Boundary::Number,
+			..Default::default()
 		};
 
 		recognizer.add_pattern_with(
