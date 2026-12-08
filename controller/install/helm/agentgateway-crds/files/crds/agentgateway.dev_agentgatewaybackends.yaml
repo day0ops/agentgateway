@@ -3832,6 +3832,7 @@ spec:
                                                         - HuggingFaceToken
                                                         - Jwt
                                                         - OpenAIKey
+                                                        - OpenRouterKey
                                                         - PhoneNumber
                                                         - PrivateKey
                                                         - SlackToken
@@ -6659,6 +6660,7 @@ spec:
                                                         - HuggingFaceToken
                                                         - Jwt
                                                         - OpenAIKey
+                                                        - OpenRouterKey
                                                         - PhoneNumber
                                                         - PrivateKey
                                                         - SlackToken
@@ -15662,6 +15664,7 @@ spec:
                                         - HuggingFaceToken
                                         - Jwt
                                         - OpenAIKey
+                                        - OpenRouterKey
                                         - PhoneNumber
                                         - PrivateKey
                                         - SlackToken
@@ -18038,6 +18041,7 @@ spec:
                                         - HuggingFaceToken
                                         - Jwt
                                         - OpenAIKey
+                                        - OpenRouterKey
                                         - PhoneNumber
                                         - PrivateKey
                                         - SlackToken

@@ -66,7 +66,8 @@ type BuiltinRule =
 	| 'huggingFaceToken'
 	| 'slackToken'
 	| 'jwt'
-	| 'privateKey';
+	| 'privateKey'
+	| 'openRouterKey';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -171,7 +172,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'huggingFaceToken', label: 'Hugging Face token' },
 	{ value: 'slackToken', label: 'Slack token' },
 	{ value: 'jwt', label: 'JWT' },
-	{ value: 'privateKey', label: 'Private key' }
+	{ value: 'privateKey', label: 'Private key' },
+	{ value: 'openRouterKey', label: 'OpenRouter key' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

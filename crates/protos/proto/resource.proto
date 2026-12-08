@@ -1390,6 +1390,7 @@ message BackendPolicySpec {
       SLACK_TOKEN = 15;
       JWT = 16;
       PRIVATE_KEY = 17;
+      OPENROUTER_KEY = 18;
     }
 
     message RegexRule {

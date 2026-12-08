@@ -116,6 +116,9 @@ const (
 
 	// Default regex matching for PEM and PGP private key blocks.
 	PRIVATE_KEY BuiltIn = "PrivateKey"
+
+	// Default regex matching for OpenRouter API keys.
+	OPENROUTER_KEY BuiltIn = "OpenRouterKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

@@ -1941,6 +1941,7 @@ impl Policy {
 						Builtin::SlackToken => &*pii::SLACK_TOKEN,
 						Builtin::Jwt => &*pii::JWT,
 						Builtin::PrivateKey => &*pii::PRIVATE_KEY,
+						Builtin::OpenRouterKey => &*pii::OPENROUTER_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2366,6 +2367,8 @@ pub enum Builtin {
 	Jwt,
 	/// PEM or PGP private key block pattern.
 	PrivateKey,
+	/// OpenRouter API key pattern.
+	OpenRouterKey,
 }
 
 #[apply(schema!)]
@@ -3250,6 +3253,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			),
 			"PRIVATE_KEY",
 		),
+		(
+			Builtin::OpenRouterKey,
+			format!("sk-or-v1-{}", "0a1b2c3d".repeat(8)),
+			"OPENROUTER_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3326,6 +3334,36 @@ fn test_apply_prompt_guard_regex_jwt_inside_gitlab_token() {
 	);
 }
 
+#[test]
+fn test_apply_prompt_guard_regex_sk_keys_labelled_by_vendor() {
+	let rules = || {
+		[
+			Builtin::OpenAIKey,
+			Builtin::AnthropicKey,
+			Builtin::OpenRouterKey,
+		]
+		.map(|builtin| RegexRule::Builtin { builtin })
+		.to_vec()
+	};
+	let cases = [
+		(format!("sk-proj-{}", "Fake".repeat(30)), "OPENAI_KEY"),
+		(
+			format!("sk-ant-api03-{}", "Fake".repeat(24)),
+			"ANTHROPIC_KEY",
+		),
+		(
+			format!("sk-or-v1-{}", "0a1b2c3d".repeat(8)),
+			"OPENROUTER_KEY",
+		),
+	];
+	for (secret, label) in cases {
+		assert_eq!(
+			mask_text(rules(), &format!("use {secret} here")),
+			format!("use <{label}> here")
+		);
+	}
+}
+
 #[cfg(test)]
 #[rstest::rstest]
 #[case::ssn_decimal(
@@ -3395,6 +3433,10 @@ fn test_apply_prompt_guard_regex_jwt_inside_gitlab_token() {
 #[case::private_key_header_mention(
 	vec![RegexRule::Builtin { builtin: Builtin::PrivateKey }],
 	"What does -----BEGIN RSA PRIVATE KEY----- mean in a file? Please explain.",
+)]
+#[case::openrouter_key_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::OpenRouterKey }],
+	"sk-or-v1-your-key-here",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

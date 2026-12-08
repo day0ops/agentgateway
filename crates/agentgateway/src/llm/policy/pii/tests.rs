@@ -1296,3 +1296,25 @@ fn test_private_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_openrouter_key_recognizer() {
+	let recognizer = openrouter_key_recognizer::OpenRouterKeyRecognizer::new();
+	let keys = [format!("sk-or-v1-{}", "0a1b2c3d".repeat(8))];
+	assert_secrets(&recognizer, &keys);
+	assert_no_match(
+		&recognizer,
+		&[
+			format!("sk-or-v1-{}", "0a1b2c3d".repeat(4)),
+			format!("sk-or-v2-{}", "0a1b2c3d".repeat(8)),
+			format!("sk-or-v1-{}", "0A1B2C3D".repeat(8)),
+			format!("sk-ant-api03-{}", fake(12)),
+			format!("sk-proj-{}", fake(12)),
+		],
+	);
+	assert_no_match(&openai_key_recognizer::OpenAIKeyRecognizer::new(), &keys);
+	assert_no_match(
+		&anthropic_key_recognizer::AnthropicKeyRecognizer::new(),
+		&keys,
+	);
+}

@@ -19,6 +19,7 @@ mod huggingface_token_recognizer;
 mod jwt_recognizer;
 mod numeric;
 mod openai_key_recognizer;
+mod openrouter_key_recognizer;
 mod pattern_recognizer;
 mod phone_recognizer;
 mod private_key_recognizer;
@@ -79,6 +80,9 @@ pub static JWT: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static PRIVATE_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(private_key_recognizer::PrivateKeyRecognizer::new()));
+
+pub static OPENROUTER_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(openrouter_key_recognizer::OpenRouterKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

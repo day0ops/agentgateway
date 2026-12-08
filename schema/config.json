@@ -5980,6 +5980,11 @@
           "description": "PEM or PGP private key block pattern.",
           "type": "string",
           "const": "privateKey"
+        },
+        {
+          "description": "OpenRouter API key pattern.",
+          "type": "string",
+          "const": "openRouterKey"
         }
       ]
     },
