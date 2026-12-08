@@ -2882,6 +2882,7 @@ spec:
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
+                                        - UkNhs
                                         - UkNino
                                         - Url
                                         type: string
@@ -5254,6 +5255,7 @@ spec:
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
+                                        - UkNhs
                                         - UkNino
                                         - Url
                                         type: string

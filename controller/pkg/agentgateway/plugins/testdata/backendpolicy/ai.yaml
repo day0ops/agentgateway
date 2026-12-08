@@ -55,6 +55,7 @@ spec:
                 - AuAbn
                 - AuMedicare
                 - UkNino
+                - UkNhs
               matches:
                 - 'bad.*'
           - webhook:
@@ -254,6 +255,7 @@ output:
                 - builtin: AU_ABN
                 - builtin: AU_MEDICARE
                 - builtin: UK_NINO
+                - builtin: UK_NHS
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

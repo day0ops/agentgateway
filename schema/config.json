@@ -5960,6 +5960,11 @@
           "description": "UK National Insurance number pattern. Lowercase numbers need a nearby keyword.",
           "type": "string",
           "const": "ukNino"
+        },
+        {
+          "description": "UK NHS number pattern. Needs a nearby keyword such as `nhs`.",
+          "type": "string",
+          "const": "ukNhs"
         }
       ]
     },

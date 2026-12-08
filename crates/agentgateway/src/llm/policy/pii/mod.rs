@@ -22,6 +22,7 @@ mod phone_recognizer;
 mod recognizer;
 mod recognizer_result;
 mod sg_nric_recognizer;
+mod uk_nhs_recognizer;
 mod uk_nino_recognizer;
 mod url_recognizer;
 mod us_ssn_recognizer;
@@ -64,6 +65,9 @@ pub static AU_MEDICARE: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static UK_NINO: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(uk_nino_recognizer::UkNinoRecognizer::new()));
+
+pub static UK_NHS: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(uk_nhs_recognizer::UkNhsRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

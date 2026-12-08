@@ -1937,6 +1937,7 @@ impl Policy {
 						Builtin::AuAbn => &*pii::AU_ABN,
 						Builtin::AuMedicare => &*pii::AU_MEDICARE,
 						Builtin::UkNino => &*pii::UK_NINO,
+						Builtin::UkNhs => &*pii::UK_NHS,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2354,6 +2355,8 @@ pub enum Builtin {
 	AuMedicare,
 	/// UK National Insurance number pattern. Lowercase numbers need a nearby keyword.
 	UkNino,
+	/// UK NHS number pattern. Needs a nearby keyword such as `nhs`.
+	UkNhs,
 }
 
 #[apply(schema!)]
@@ -3143,6 +3146,22 @@ fn test_unmarshal_request_with_transformation_policy() {
 	"see https://example.com/u/4155552671/profile ok",
 	"see <URL> ok",
 )]
+#[case::equal_spans_first_rule_wins(
+  vec![
+    RegexRule::Builtin { builtin: Builtin::PhoneNumber },
+    RegexRule::Builtin { builtin: Builtin::UkNhs },
+  ],
+	"NHS 999 000 0018",
+	"NHS <PHONE_NUMBER>",
+)]
+#[case::equal_spans_first_rule_wins_reversed(
+  vec![
+    RegexRule::Builtin { builtin: Builtin::UkNhs },
+    RegexRule::Builtin { builtin: Builtin::PhoneNumber },
+  ],
+	"NHS 999 000 0018",
+	"NHS <UK_NHS>",
+)]
 fn test_apply_prompt_guard_regex_mask(
 	#[case] rules: Vec<RegexRule>,
 	#[case] input: &str,
@@ -3253,6 +3272,8 @@ fn test_apply_prompt_guard_regex_national_ids() {
 		),
 		(Builtin::UkNino, "NINO AB123456C", "NINO <UK_NINO>"),
 		(Builtin::UkNino, "commit ce123456a", "commit ce123456a"),
+		(Builtin::UkNhs, "NHS 999 000 0018", "NHS <UK_NHS>"),
+		(Builtin::UkNhs, "Call 999 000 0018", "Call 999 000 0018"),
 	];
 	for (builtin, input, expected) in cases {
 		let rules = RegexRules {

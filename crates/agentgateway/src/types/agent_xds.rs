@@ -4591,6 +4591,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::UkNino => {
 								llm::policy::Builtin::UkNino
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::UkNhs => {
+								llm::policy::Builtin::UkNhs
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

@@ -1252,3 +1252,34 @@ fn test_uk_nino_recognizer() {
 		assert!(recognizer.recognize(&text).is_empty(), "{text}");
 	}
 }
+
+#[test]
+fn test_uk_nhs_recognizer() {
+	let recognizer = uk_nhs_recognizer::UkNhsRecognizer::new();
+	assert_spans(
+		&recognizer,
+		&[
+			("NHS number 999 000 0018.", &["999 000 0018"]),
+			("NHS number: 9990000026", &["9990000026"]),
+			("9995550008 is my nhs number", &["9995550008"]),
+			("NHS 999 000 0050", &["999 000 0050"]),
+			("CHI number 999 000 0018", &["999 000 0018"]),
+			(r#"{"NHSNumber":"9990000018"}"#, &["9990000018"]),
+			("NHSNumber: 999 000 0018", &["999 000 0018"]),
+			("999 000 0018", &[]),
+			("Call 999 000 0018 today", &[]),
+			("ref 9990000018 shipped", &[]),
+			("NHS 999 000 0019", &[]),
+			("NHS 9990000017", &[]),
+			("NHS 999 000 0000", &[]),
+			("NHS 999 123 4560", &[]),
+			("NHS 000 000 0000", &[]),
+			("NHS 111 111 1111", &[]),
+			("NHS 99900000180", &[]),
+			("NHS 999 000 0018 123", &[]),
+			("NHS 12 999 000 0018", &[]),
+			("NHS 9990000018.5", &[]),
+			("NHS \u{669}99 000 0018", &[]),
+		],
+	);
+}

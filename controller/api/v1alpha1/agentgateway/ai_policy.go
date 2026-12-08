@@ -104,6 +104,9 @@ const (
 
 	// Default regex matching for UK NINOs (keyword needed if lowercase).
 	UK_NINO BuiltIn = "UkNino"
+
+	// Default regex matching for UK NHS numbers (keyword needed).
+	UK_NHS BuiltIn = "UkNhs"
 )
 
 // Action to take if a regex pattern is matched in a request or response.
