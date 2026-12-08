@@ -898,3 +898,49 @@ fn test_url_recognizer_trims_long_tail() {
 	let text = format!("https://example.com/{}", ")".repeat(200_000));
 	assert_spans(&recognizer, &[(&text, &["https://example.com/"])]);
 }
+
+fn fake(n: usize) -> String {
+	"Fake".repeat(n)
+}
+
+// Secrets are assembled at runtime so no token-shaped literal sits in the source.
+fn assert_secrets(recognizer: &dyn Recognizer, secrets: &[String]) {
+	for secret in secrets {
+		let text = format!("use {secret} here");
+		assert_spans(recognizer, &[(&text, &[secret])]);
+	}
+}
+
+fn assert_no_match(recognizer: &dyn Recognizer, texts: &[String]) {
+	for text in texts {
+		let results = recognizer.recognize(text);
+		assert!(results.is_empty(), "{text:?}: got {results:?}");
+	}
+}
+
+#[test]
+fn test_openai_key_recognizer() {
+	let recognizer = openai_key_recognizer::OpenAIKeyRecognizer::new();
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("sk-{}T3BlbkFJ{}", fake(5), fake(5)),
+			format!("sk-proj-{}T3BlbkFJ{}", "Fa_ke-".repeat(10), fake(15)),
+			format!("sk-svcacct-{}", fake(30)),
+			format!("sk-admin-{}T3BlbkFJ{}", fake(15), fake(15)),
+			format!("sk-None-{}T3BlbkFJ{}", fake(5), fake(5)),
+			format!("sk-service-fake-{}T3BlbkFJ{}", fake(5), fake(5)),
+		],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			"sk-proj-your-api-key-goes-here".to_string(),
+			"sk-proj-replace-this-with-your-openai-project-api-key-value".to_string(),
+			format!("sk-{}", "0a1b2c3d".repeat(4)),
+			"sk-learn-is-a-python-library-for-ml".to_string(),
+			format!("sk-{}T3BlbkFJ{}", fake(4), fake(5)),
+			format!("task-{}T3BlbkFJ{}", fake(5), fake(5)),
+		],
+	);
+}

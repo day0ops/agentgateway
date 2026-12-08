@@ -11,6 +11,7 @@ mod checksum;
 mod credit_card_recognizer;
 mod email_recognizer;
 mod numeric;
+mod openai_key_recognizer;
 mod pattern_recognizer;
 mod phone_recognizer;
 mod recognizer;
@@ -35,6 +36,9 @@ pub static CA_SIN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static URL: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(url_recognizer::UrlRecognizer::new()));
+
+pub static OPENAI_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(openai_key_recognizer::OpenAIKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

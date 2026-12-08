@@ -4233,6 +4233,7 @@ spec:
                                     - CaSin
                                     - CreditCard
                                     - Email
+                                    - OpenAIKey
                                     - PhoneNumber
                                     - Ssn
                                     - Url
@@ -6547,6 +6548,7 @@ spec:
                                     - CaSin
                                     - CreditCard
                                     - Email
+                                    - OpenAIKey
                                     - PhoneNumber
                                     - Ssn
                                     - Url

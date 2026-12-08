@@ -5925,6 +5925,11 @@
           "description": "URL pattern, with a scheme or a www prefix.",
           "type": "string",
           "const": "url"
+        },
+        {
+          "description": "OpenAI API key pattern.",
+          "type": "string",
+          "const": "openAIKey"
         }
       ]
     },

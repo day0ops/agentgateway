@@ -83,6 +83,9 @@ const (
 
 	// Default regex matching for URLs.
 	URL BuiltIn = "Url"
+
+	// Default regex matching for OpenAI API keys.
+	OPENAI_KEY BuiltIn = "OpenAIKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

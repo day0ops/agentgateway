@@ -1379,6 +1379,7 @@ message BackendPolicySpec {
       EMAIL = 4;
       CA_SIN = 5;
       URL = 6;
+      OPENAI_KEY = 7;
     }
 
     message RegexRule {

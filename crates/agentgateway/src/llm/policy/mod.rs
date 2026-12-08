@@ -1930,6 +1930,7 @@ impl Policy {
 						Builtin::Email => &*pii::EMAIL,
 						Builtin::CaSin => &*pii::CA_SIN,
 						Builtin::Url => &*pii::URL,
+						Builtin::OpenAIKey => &*pii::OPENAI_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2333,6 +2334,8 @@ pub enum Builtin {
 	CaSin,
 	/// URL pattern, with a scheme or a www prefix.
 	Url,
+	/// OpenAI API key pattern.
+	OpenAIKey,
 }
 
 #[apply(schema!)]
@@ -3141,6 +3144,30 @@ fn test_apply_prompt_guard_regex_mask(
 	}
 }
 
+#[test]
+fn test_apply_prompt_guard_regex_mask_secrets() {
+	// built at runtime so no token-shaped literal sits in the source
+	let cases = [(
+		Builtin::OpenAIKey,
+		format!("sk-proj-{}", "Fake".repeat(30)),
+		"OPENAI_KEY",
+	)];
+	for (builtin, secret, label) in cases {
+		let result = Policy::apply_prompt_guard_regex(
+			&format!("use {secret} here"),
+			&RegexRules {
+				action: Action::Mask,
+				rules: vec![RegexRule::Builtin { builtin }],
+			},
+			GuardrailPhase::Request,
+		);
+		match result {
+			Some(RegexResult::Mask(masked)) => assert_eq!(masked, format!("use <{label}> here")),
+			_ => panic!("expected masked result for {label}"),
+		}
+	}
+}
+
 #[cfg(test)]
 #[rstest::rstest]
 #[case::ssn_decimal(
@@ -3166,6 +3193,10 @@ fn test_apply_prompt_guard_regex_mask(
 #[case::phone_card_shaped(
 	vec![RegexRule::Builtin { builtin: Builtin::PhoneNumber }],
 	"ref 4111 1111 1111 1112",
+)]
+#[case::openai_key_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::OpenAIKey }],
+	"sk-proj-replace-this-with-your-openai-project-api-key-value",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(
