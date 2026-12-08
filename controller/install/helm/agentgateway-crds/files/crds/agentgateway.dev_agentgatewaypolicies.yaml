@@ -2882,6 +2882,7 @@ spec:
                                         - HuggingFaceToken
                                         - OpenAIKey
                                         - PhoneNumber
+                                        - SlackToken
                                         - Ssn
                                         - StripeKey
                                         - Url
@@ -5255,6 +5256,7 @@ spec:
                                         - HuggingFaceToken
                                         - OpenAIKey
                                         - PhoneNumber
+                                        - SlackToken
                                         - Ssn
                                         - StripeKey
                                         - Url

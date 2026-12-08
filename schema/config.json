@@ -5965,6 +5965,11 @@
           "description": "Hugging Face token pattern.",
           "type": "string",
           "const": "huggingFaceToken"
+        },
+        {
+          "description": "Slack token, session cookie or webhook URL pattern.",
+          "type": "string",
+          "const": "slackToken"
         }
       ]
     },

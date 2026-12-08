@@ -22,6 +22,7 @@ mod pattern_recognizer;
 mod phone_recognizer;
 mod recognizer;
 mod recognizer_result;
+mod slack_token_recognizer;
 mod stripe_key_recognizer;
 mod url_recognizer;
 mod us_ssn_recognizer;
@@ -67,6 +68,9 @@ pub static GITLAB_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static HUGGINGFACE_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(huggingface_token_recognizer::HuggingFaceTokenRecognizer::new()));
+
+pub static SLACK_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(slack_token_recognizer::SlackTokenRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

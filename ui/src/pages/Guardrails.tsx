@@ -63,7 +63,8 @@ type BuiltinRule =
 	| 'googleApiKey'
 	| 'githubToken'
 	| 'gitlabToken'
-	| 'huggingFaceToken';
+	| 'huggingFaceToken'
+	| 'slackToken';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -165,7 +166,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'googleApiKey', label: 'Google API key' },
 	{ value: 'githubToken', label: 'GitHub token' },
 	{ value: 'gitlabToken', label: 'GitLab token' },
-	{ value: 'huggingFaceToken', label: 'Hugging Face token' }
+	{ value: 'huggingFaceToken', label: 'Hugging Face token' },
+	{ value: 'slackToken', label: 'Slack token' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

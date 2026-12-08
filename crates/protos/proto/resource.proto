@@ -1387,6 +1387,7 @@ message BackendPolicySpec {
       GITHUB_TOKEN = 12;
       GITLAB_TOKEN = 13;
       HUGGINGFACE_TOKEN = 14;
+      SLACK_TOKEN = 15;
     }
 
     message RegexRule {

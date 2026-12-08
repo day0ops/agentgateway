@@ -56,6 +56,7 @@ spec:
                 - GithubToken
                 - GitlabToken
                 - HuggingFaceToken
+                - SlackToken
               matches:
                 - 'bad.*'
           - webhook:
@@ -256,6 +257,7 @@ output:
                 - builtin: GITHUB_TOKEN
                 - builtin: GITLAB_TOKEN
                 - builtin: HUGGINGFACE_TOKEN
+                - builtin: SLACK_TOKEN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

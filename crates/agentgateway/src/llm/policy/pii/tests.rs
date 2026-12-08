@@ -1115,3 +1115,47 @@ fn test_huggingface_token_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_slack_token_recognizer() {
+	let recognizer = slack_token_recognizer::SlackTokenRecognizer::new();
+	let zeros = |n: usize| "0".repeat(n);
+	let token = |kind: &str, body: String| format!("xox{kind}-{body}");
+	let app = format!("x{}-1-A0FAKE0000-{}-fakefake", "app", zeros(13));
+	let webhook =
+		|kind: &str, path: String| format!("https://hooks.slack.com/{kind}/T{}/{path}", zeros(8));
+	assert_secrets(
+		&recognizer,
+		&[
+			token("b", format!("{}-{}-{}", zeros(10), zeros(13), fake(6))),
+			token("p", format!("{}-{}-{}", zeros(10), zeros(13), fake(6))),
+			format!("xoxe.{}", token("p", format!("1-{}0000", fake(4)))),
+			token("e", format!("1-{}0000", fake(4))),
+			token("a", format!("{}0000", fake(4))),
+			format!("{app}fake0000"),
+			format!("xoxe.{app}"),
+			format!("x{}-1-{}-{}", "wfp", zeros(10), fake(6)),
+			token("c", format!("{0}-{0}-{0}-{1}", zeros(10), "0a".repeat(32))),
+			token("d", format!("{}%2B{}%3D", fake(20), fake(10))),
+			webhook("services", format!("B{}/{}", zeros(8), fake(6))),
+			webhook(
+				"workflows",
+				format!("A{}/{}/{}", zeros(8), zeros(18), fake(6)),
+			),
+			webhook("triggers", format!("{}/{}", zeros(13), "fake".repeat(8))),
+		],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			"xoxb-your-token-here".to_string(),
+			"xoxb-your-token-here-123".to_string(),
+			"xoxa-your-token-here".to_string(),
+			"xoxb-short".to_string(),
+			"https://hooks.slack.com/services/T000/B000".to_string(),
+			format!("https://hooks.slack.com/docs/{}", fake(6)),
+			token("d", fake(5)),
+			format!("a{}", token("b", format!("{}-{}", zeros(10), fake(6)))),
+		],
+	);
+}

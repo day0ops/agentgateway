@@ -1720,6 +1720,7 @@ const (
 	BackendPolicySpec_Ai_GITHUB_TOKEN        BackendPolicySpec_Ai_BuiltinRegexRule = 12
 	BackendPolicySpec_Ai_GITLAB_TOKEN        BackendPolicySpec_Ai_BuiltinRegexRule = 13
 	BackendPolicySpec_Ai_HUGGINGFACE_TOKEN   BackendPolicySpec_Ai_BuiltinRegexRule = 14
+	BackendPolicySpec_Ai_SLACK_TOKEN         BackendPolicySpec_Ai_BuiltinRegexRule = 15
 )
 
 // Enum value maps for BackendPolicySpec_Ai_BuiltinRegexRule.
@@ -1740,6 +1741,7 @@ var (
 		12: "GITHUB_TOKEN",
 		13: "GITLAB_TOKEN",
 		14: "HUGGINGFACE_TOKEN",
+		15: "SLACK_TOKEN",
 	}
 	BackendPolicySpec_Ai_BuiltinRegexRule_value = map[string]int32{
 		"BUILTIN_UNSPECIFIED": 0,
@@ -1757,6 +1759,7 @@ var (
 		"GITHUB_TOKEN":        12,
 		"GITLAB_TOKEN":        13,
 		"HUGGINGFACE_TOKEN":   14,
+		"SLACK_TOKEN":         15,
 	}
 )
 
@@ -20388,7 +20391,7 @@ const file_resource_proto_rawDesc = "" +
 	"\vPolicyPhase\x12\t\n" +
 	"\x05ROUTE\x10\x00\x12\v\n" +
 	"\aGATEWAY\x10\x01B\x06\n" +
-	"\x04kindJ\x04\b\x19\x10\x1a\"\x99z\n" +
+	"\x04kindJ\x04\b\x19\x10\x1a\"\xaaz\n" +
 	"\x11BackendPolicySpec\x12D\n" +
 	"\x03a2a\x18\x01 \x01(\v20.agentgateway.dev.resource.BackendPolicySpec.A2aH\x00R\x03a2a\x12l\n" +
 	"\x11inference_routing\x18\x02 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.InferenceRoutingH\x00R\x10inferenceRouting\x12Z\n" +
@@ -20415,7 +20418,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x10session_affinity\x18\x14 \x01(\v2<.agentgateway.dev.resource.BackendPolicySpec.SessionAffinityH\x00R\x0fsessionAffinity\x12H\n" +
 	"\vurl_rewrite\x18\x15 \x01(\v2%.agentgateway.dev.resource.UrlRewriteH\x00R\n" +
 	"urlRewrite\x128\n" +
-	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xeeB\n" +
+	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xffB\n" +
 	"\x02Ai\x12^\n" +
 	"\fprompt_guard\x18\x01 \x01(\v2;.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuardR\vpromptGuard\x12Y\n" +
 	"\bdefaults\x18\x02 \x03(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntryR\bdefaults\x12\\\n" +
@@ -20576,7 +20579,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1at\n" +
 	"\vRoutesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12O\n" +
-	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\x8d\x02\n" +
+	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\x9e\x02\n" +
 	"\x10BuiltinRegexRule\x12\x17\n" +
 	"\x13BUILTIN_UNSPECIFIED\x10\x00\x12\a\n" +
 	"\x03SSN\x10\x01\x12\x0f\n" +
@@ -20596,7 +20599,8 @@ const file_resource_proto_rawDesc = "" +
 	"\x0eGOOGLE_API_KEY\x10\v\x12\x10\n" +
 	"\fGITHUB_TOKEN\x10\f\x12\x10\n" +
 	"\fGITLAB_TOKEN\x10\r\x12\x15\n" +
-	"\x11HUGGINGFACE_TOKEN\x10\x0e\"E\n" +
+	"\x11HUGGINGFACE_TOKEN\x10\x0e\x12\x0f\n" +
+	"\vSLACK_TOKEN\x10\x0f\"E\n" +
 	"\n" +
 	"ActionKind\x12\x16\n" +
 	"\x12ACTION_UNSPECIFIED\x10\x00\x12\b\n" +

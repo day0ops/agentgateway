@@ -107,6 +107,9 @@ const (
 
 	// Default regex matching for Hugging Face tokens.
 	HUGGINGFACE_TOKEN BuiltIn = "HuggingFaceToken"
+
+	// Default regex matching for Slack tokens, session cookies and webhook URLs.
+	SLACK_TOKEN BuiltIn = "SlackToken"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

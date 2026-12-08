@@ -1938,6 +1938,7 @@ impl Policy {
 						Builtin::GithubToken => &*pii::GITHUB_TOKEN,
 						Builtin::GitlabToken => &*pii::GITLAB_TOKEN,
 						Builtin::HuggingFaceToken => &*pii::HUGGINGFACE_TOKEN,
+						Builtin::SlackToken => &*pii::SLACK_TOKEN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2357,6 +2358,8 @@ pub enum Builtin {
 	GitlabToken,
 	/// Hugging Face token pattern.
 	HuggingFaceToken,
+	/// Slack token, session cookie or webhook URL pattern.
+	SlackToken,
 }
 
 #[apply(schema!)]
@@ -3209,6 +3212,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("hf_{}Fa", "Fake".repeat(8)),
 			"HUGGINGFACE_TOKEN",
 		),
+		(
+			Builtin::SlackToken,
+			format!("xox{}-{}-{}", "b", "0".repeat(12), "Fake".repeat(6)),
+			"SLACK_TOKEN",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3224,6 +3232,38 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			_ => panic!("expected masked result for {label}"),
 		}
 	}
+}
+
+#[cfg(test)]
+fn mask_text(rules: Vec<RegexRule>, input: &str) -> String {
+	let rules = RegexRules {
+		action: Action::Mask,
+		rules,
+	};
+	match Policy::apply_prompt_guard_regex(input, &rules, GuardrailPhase::Request) {
+		Some(RegexResult::Mask(masked)) => masked,
+		_ => panic!("expected masked result"),
+	}
+}
+
+#[test]
+fn test_apply_prompt_guard_regex_phone_before_slack_token() {
+	let token = format!("xox{}-12025550123-{}", "b", "Fake".repeat(6));
+	let input = format!("use {token} here");
+	let phone = RegexRule::Builtin {
+		builtin: Builtin::PhoneNumber,
+	};
+	let slack = RegexRule::Builtin {
+		builtin: Builtin::SlackToken,
+	};
+	assert_eq!(
+		mask_text(vec![phone.clone()], &input),
+		format!("use xox{}-<PHONE_NUMBER>-{} here", "b", "Fake".repeat(6))
+	);
+	assert_eq!(
+		mask_text(vec![phone, slack], &input),
+		"use <SLACK_TOKEN> here"
+	);
 }
 
 #[cfg(test)]
@@ -3283,6 +3323,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::huggingface_token_function(
 	vec![RegexRule::Builtin { builtin: Builtin::HuggingFaceToken }],
 	"hf_hub_download",
+)]
+#[case::slack_token_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::SlackToken }],
+	"xoxb-your-token-here-123",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(
