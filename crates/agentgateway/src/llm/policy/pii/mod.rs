@@ -21,6 +21,7 @@ mod numeric;
 mod openai_key_recognizer;
 mod openrouter_key_recognizer;
 mod pattern_recognizer;
+mod perplexity_key_recognizer;
 mod phone_recognizer;
 mod private_key_recognizer;
 mod recognizer;
@@ -83,6 +84,9 @@ pub static PRIVATE_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static OPENROUTER_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(openrouter_key_recognizer::OpenRouterKeyRecognizer::new()));
+
+pub static PERPLEXITY_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(perplexity_key_recognizer::PerplexityKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

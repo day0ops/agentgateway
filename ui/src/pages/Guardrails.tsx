@@ -67,7 +67,8 @@ type BuiltinRule =
 	| 'slackToken'
 	| 'jwt'
 	| 'privateKey'
-	| 'openRouterKey';
+	| 'openRouterKey'
+	| 'perplexityKey';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -173,7 +174,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'slackToken', label: 'Slack token' },
 	{ value: 'jwt', label: 'JWT' },
 	{ value: 'privateKey', label: 'Private key' },
-	{ value: 'openRouterKey', label: 'OpenRouter key' }
+	{ value: 'openRouterKey', label: 'OpenRouter key' },
+	{ value: 'perplexityKey', label: 'Perplexity key' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

@@ -1318,3 +1318,17 @@ fn test_openrouter_key_recognizer() {
 		&keys,
 	);
 }
+
+#[test]
+fn test_perplexity_key_recognizer() {
+	let recognizer = perplexity_key_recognizer::PerplexityKeyRecognizer::new();
+	assert_secrets(&recognizer, &[format!("pplx-{}", fake(12))]);
+	assert_no_match(
+		&recognizer,
+		&[
+			"pplx-FakeFake".to_string(),
+			format!("pplx-{}", fake(11)),
+			format!("applx-{}", fake(12)),
+		],
+	);
+}

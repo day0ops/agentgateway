@@ -4606,6 +4606,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::OpenrouterKey => {
 								llm::policy::Builtin::OpenRouterKey
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::PerplexityKey => {
+								llm::policy::Builtin::PerplexityKey
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

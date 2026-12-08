@@ -60,6 +60,7 @@ spec:
                 - Jwt
                 - PrivateKey
                 - OpenRouterKey
+                - PerplexityKey
               matches:
                 - 'bad.*'
           - webhook:
@@ -264,6 +265,7 @@ output:
                 - builtin: JWT
                 - builtin: PRIVATE_KEY
                 - builtin: OPENROUTER_KEY
+                - builtin: PERPLEXITY_KEY
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

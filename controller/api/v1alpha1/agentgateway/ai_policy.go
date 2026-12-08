@@ -119,6 +119,9 @@ const (
 
 	// Default regex matching for OpenRouter API keys.
 	OPENROUTER_KEY BuiltIn = "OpenRouterKey"
+
+	// Default regex matching for Perplexity API keys.
+	PERPLEXITY_KEY BuiltIn = "PerplexityKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

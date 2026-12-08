@@ -1942,6 +1942,7 @@ impl Policy {
 						Builtin::Jwt => &*pii::JWT,
 						Builtin::PrivateKey => &*pii::PRIVATE_KEY,
 						Builtin::OpenRouterKey => &*pii::OPENROUTER_KEY,
+						Builtin::PerplexityKey => &*pii::PERPLEXITY_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2369,6 +2370,8 @@ pub enum Builtin {
 	PrivateKey,
 	/// OpenRouter API key pattern.
 	OpenRouterKey,
+	/// Perplexity API key pattern.
+	PerplexityKey,
 }
 
 #[apply(schema!)]
@@ -3258,6 +3261,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("sk-or-v1-{}", "0a1b2c3d".repeat(8)),
 			"OPENROUTER_KEY",
 		),
+		(
+			Builtin::PerplexityKey,
+			format!("pplx-{}", "Fake".repeat(12)),
+			"PERPLEXITY_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3437,6 +3445,10 @@ fn test_apply_prompt_guard_regex_sk_keys_labelled_by_vendor() {
 #[case::openrouter_key_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::OpenRouterKey }],
 	"sk-or-v1-your-key-here",
+)]
+#[case::perplexity_key_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::PerplexityKey }],
+	"pplx-your-api-key",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

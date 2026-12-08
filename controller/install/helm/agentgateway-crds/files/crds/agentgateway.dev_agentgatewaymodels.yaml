@@ -4242,6 +4242,7 @@ spec:
                                     - Jwt
                                     - OpenAIKey
                                     - OpenRouterKey
+                                    - PerplexityKey
                                     - PhoneNumber
                                     - PrivateKey
                                     - SlackToken
@@ -6568,6 +6569,7 @@ spec:
                                     - Jwt
                                     - OpenAIKey
                                     - OpenRouterKey
+                                    - PerplexityKey
                                     - PhoneNumber
                                     - PrivateKey
                                     - SlackToken
