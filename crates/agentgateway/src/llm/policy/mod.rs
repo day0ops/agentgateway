@@ -1935,6 +1935,7 @@ impl Policy {
 						Builtin::StripeKey => &*pii::STRIPE_KEY,
 						Builtin::AwsAccessKey => &*pii::AWS_ACCESS_KEY,
 						Builtin::GoogleApiKey => &*pii::GOOGLE_API_KEY,
+						Builtin::GithubToken => &*pii::GITHUB_TOKEN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2348,6 +2349,8 @@ pub enum Builtin {
 	AwsAccessKey,
 	/// Google API key pattern.
 	GoogleApiKey,
+	/// GitHub token pattern.
+	GithubToken,
 }
 
 #[apply(schema!)]
@@ -3185,6 +3188,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("AIzaSy{}Fak", "Fake".repeat(8)),
 			"GOOGLE_API_KEY",
 		),
+		(
+			Builtin::GithubToken,
+			format!("ghp_{}", "Fake".repeat(9)),
+			"GITHUB_TOKEN",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3247,6 +3255,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::google_api_key_short(
 	vec![RegexRule::Builtin { builtin: Builtin::GoogleApiKey }],
 	"AIzaSyFakeFake",
+)]
+#[case::github_token_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::GithubToken }],
+	"ghp_your_token_here",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

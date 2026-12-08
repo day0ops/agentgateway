@@ -98,6 +98,9 @@ const (
 
 	// Default regex matching for Google API keys.
 	GOOGLE_API_KEY BuiltIn = "GoogleApiKey"
+
+	// Default regex matching for GitHub tokens.
+	GITHUB_TOKEN BuiltIn = "GithubToken"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

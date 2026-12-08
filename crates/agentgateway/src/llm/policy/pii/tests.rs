@@ -1034,3 +1034,32 @@ fn test_google_api_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_github_token_recognizer() {
+	let recognizer = github_token_recognizer::GithubTokenRecognizer::new();
+	let stateless = format!("ghs_123456_eyJ{}.eyJ{}.{}", fake(8), fake(8), fake(10));
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("ghp_{}", fake(9)),
+			format!("gho_{}", fake(9)),
+			format!("ghu_{}", fake(9)),
+			format!("ghr_{}", fake(9)),
+			format!("ghs_{}", fake(9)),
+			stateless.clone(),
+			format!("github_pat_{}Fa_{}Fak", fake(5), fake(14)),
+		],
+	);
+	let sentence = format!("token {stateless}.");
+	assert_spans(&recognizer, &[(&sentence, &[&stateless])]);
+	assert_no_match(
+		&recognizer,
+		&[
+			"ghp_FakeFake".to_string(),
+			format!("ghx_{}", fake(9)),
+			"github_pat_short".to_string(),
+			format!("xghp_{}", fake(9)),
+		],
+	);
+}

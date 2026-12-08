@@ -5950,6 +5950,11 @@
           "description": "Google API key pattern.",
           "type": "string",
           "const": "googleApiKey"
+        },
+        {
+          "description": "GitHub token pattern.",
+          "type": "string",
+          "const": "githubToken"
         }
       ]
     },

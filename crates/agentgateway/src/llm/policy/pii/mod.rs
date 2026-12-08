@@ -12,6 +12,7 @@ mod ca_sin_recognizer;
 mod checksum;
 mod credit_card_recognizer;
 mod email_recognizer;
+mod github_token_recognizer;
 mod google_api_key_recognizer;
 mod numeric;
 mod openai_key_recognizer;
@@ -55,6 +56,9 @@ pub static AWS_ACCESS_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static GOOGLE_API_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(google_api_key_recognizer::GoogleApiKeyRecognizer::new()));
+
+pub static GITHUB_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(github_token_recognizer::GithubTokenRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

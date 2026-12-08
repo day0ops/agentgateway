@@ -4235,6 +4235,7 @@ spec:
                                     - CaSin
                                     - CreditCard
                                     - Email
+                                    - GithubToken
                                     - GoogleApiKey
                                     - OpenAIKey
                                     - PhoneNumber
@@ -6554,6 +6555,7 @@ spec:
                                     - CaSin
                                     - CreditCard
                                     - Email
+                                    - GithubToken
                                     - GoogleApiKey
                                     - OpenAIKey
                                     - PhoneNumber

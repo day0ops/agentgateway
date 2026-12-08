@@ -4585,6 +4585,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::GoogleApiKey => {
 								llm::policy::Builtin::GoogleApiKey
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::GithubToken => {
+								llm::policy::Builtin::GithubToken
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

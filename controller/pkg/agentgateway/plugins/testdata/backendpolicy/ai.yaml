@@ -53,6 +53,7 @@ spec:
                 - StripeKey
                 - AwsAccessKey
                 - GoogleApiKey
+                - GithubToken
               matches:
                 - 'bad.*'
           - webhook:
@@ -250,6 +251,7 @@ output:
                 - builtin: STRIPE_KEY
                 - builtin: AWS_ACCESS_KEY
                 - builtin: GOOGLE_API_KEY
+                - builtin: GITHUB_TOKEN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403
