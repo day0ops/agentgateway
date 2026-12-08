@@ -1726,6 +1726,7 @@ const (
 	BackendPolicySpec_Ai_OPENROUTER_KEY      BackendPolicySpec_Ai_BuiltinRegexRule = 18
 	BackendPolicySpec_Ai_PERPLEXITY_KEY      BackendPolicySpec_Ai_BuiltinRegexRule = 19
 	BackendPolicySpec_Ai_XAI_KEY             BackendPolicySpec_Ai_BuiltinRegexRule = 20
+	BackendPolicySpec_Ai_FIRECRAWL_KEY       BackendPolicySpec_Ai_BuiltinRegexRule = 21
 )
 
 // Enum value maps for BackendPolicySpec_Ai_BuiltinRegexRule.
@@ -1752,6 +1753,7 @@ var (
 		18: "OPENROUTER_KEY",
 		19: "PERPLEXITY_KEY",
 		20: "XAI_KEY",
+		21: "FIRECRAWL_KEY",
 	}
 	BackendPolicySpec_Ai_BuiltinRegexRule_value = map[string]int32{
 		"BUILTIN_UNSPECIFIED": 0,
@@ -1775,6 +1777,7 @@ var (
 		"OPENROUTER_KEY":      18,
 		"PERPLEXITY_KEY":      19,
 		"XAI_KEY":             20,
+		"FIRECRAWL_KEY":       21,
 	}
 )
 
@@ -20406,7 +20409,7 @@ const file_resource_proto_rawDesc = "" +
 	"\vPolicyPhase\x12\t\n" +
 	"\x05ROUTE\x10\x00\x12\v\n" +
 	"\aGATEWAY\x10\x01B\x06\n" +
-	"\x04kindJ\x04\b\x19\x10\x1a\"\xf9z\n" +
+	"\x04kindJ\x04\b\x19\x10\x1a\"\x8c{\n" +
 	"\x11BackendPolicySpec\x12D\n" +
 	"\x03a2a\x18\x01 \x01(\v20.agentgateway.dev.resource.BackendPolicySpec.A2aH\x00R\x03a2a\x12l\n" +
 	"\x11inference_routing\x18\x02 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.InferenceRoutingH\x00R\x10inferenceRouting\x12Z\n" +
@@ -20433,7 +20436,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x10session_affinity\x18\x14 \x01(\v2<.agentgateway.dev.resource.BackendPolicySpec.SessionAffinityH\x00R\x0fsessionAffinity\x12H\n" +
 	"\vurl_rewrite\x18\x15 \x01(\v2%.agentgateway.dev.resource.UrlRewriteH\x00R\n" +
 	"urlRewrite\x128\n" +
-	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xceC\n" +
+	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xe1C\n" +
 	"\x02Ai\x12^\n" +
 	"\fprompt_guard\x18\x01 \x01(\v2;.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuardR\vpromptGuard\x12Y\n" +
 	"\bdefaults\x18\x02 \x03(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntryR\bdefaults\x12\\\n" +
@@ -20594,7 +20597,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1at\n" +
 	"\vRoutesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12O\n" +
-	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\xed\x02\n" +
+	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\x80\x03\n" +
 	"\x10BuiltinRegexRule\x12\x17\n" +
 	"\x13BUILTIN_UNSPECIFIED\x10\x00\x12\a\n" +
 	"\x03SSN\x10\x01\x12\x0f\n" +
@@ -20620,7 +20623,8 @@ const file_resource_proto_rawDesc = "" +
 	"\vPRIVATE_KEY\x10\x11\x12\x12\n" +
 	"\x0eOPENROUTER_KEY\x10\x12\x12\x12\n" +
 	"\x0ePERPLEXITY_KEY\x10\x13\x12\v\n" +
-	"\aXAI_KEY\x10\x14\"E\n" +
+	"\aXAI_KEY\x10\x14\x12\x11\n" +
+	"\rFIRECRAWL_KEY\x10\x15\"E\n" +
 	"\n" +
 	"ActionKind\x12\x16\n" +
 	"\x12ACTION_UNSPECIFIED\x10\x00\x12\b\n" +

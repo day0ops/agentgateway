@@ -1352,3 +1352,20 @@ fn test_xai_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_firecrawl_key_recognizer() {
+	let recognizer = firecrawl_key_recognizer::FirecrawlKeyRecognizer::new();
+	let key = format!("fc-{0}0a1b4c3d8a1b2c3d{0}", "0a1b2c3d");
+	assert_secrets(&recognizer, std::slice::from_ref(&key));
+	assert_no_match(
+		&recognizer,
+		&[
+			format!("fc-{}", "0a1b2c3d".repeat(4)),
+			format!("fc-{0}0a1b4c3d7a1b2c3d{0}", "0a1b2c3d"),
+			key.to_uppercase(),
+			format!("{key}0"),
+			format!("x{key}"),
+		],
+	);
+}

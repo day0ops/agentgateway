@@ -4612,6 +4612,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::XaiKey => {
 								llm::policy::Builtin::XaiKey
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::FirecrawlKey => {
+								llm::policy::Builtin::FirecrawlKey
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

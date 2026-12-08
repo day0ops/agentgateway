@@ -5995,6 +5995,11 @@
           "description": "xAI API key pattern.",
           "type": "string",
           "const": "xaiKey"
+        },
+        {
+          "description": "Firecrawl API key pattern.",
+          "type": "string",
+          "const": "firecrawlKey"
         }
       ]
     },

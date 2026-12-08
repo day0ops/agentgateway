@@ -12,6 +12,7 @@ mod ca_sin_recognizer;
 mod checksum;
 mod credit_card_recognizer;
 mod email_recognizer;
+mod firecrawl_key_recognizer;
 mod github_token_recognizer;
 mod gitlab_token_recognizer;
 mod google_api_key_recognizer;
@@ -91,6 +92,9 @@ pub static PERPLEXITY_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static XAI_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(xai_key_recognizer::XaiKeyRecognizer::new()));
+
+pub static FIRECRAWL_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(firecrawl_key_recognizer::FirecrawlKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

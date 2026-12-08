@@ -281,6 +281,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.XAI_KEY:
 		v = api.BackendPolicySpec_Ai_XAI_KEY
 
+	case agentgateway.FIRECRAWL_KEY:
+		v = api.BackendPolicySpec_Ai_FIRECRAWL_KEY
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

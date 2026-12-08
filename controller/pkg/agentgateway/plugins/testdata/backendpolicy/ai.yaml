@@ -62,6 +62,7 @@ spec:
                 - OpenRouterKey
                 - PerplexityKey
                 - XaiKey
+                - FirecrawlKey
               matches:
                 - 'bad.*'
           - webhook:
@@ -268,6 +269,7 @@ output:
                 - builtin: OPENROUTER_KEY
                 - builtin: PERPLEXITY_KEY
                 - builtin: XAI_KEY
+                - builtin: FIRECRAWL_KEY
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

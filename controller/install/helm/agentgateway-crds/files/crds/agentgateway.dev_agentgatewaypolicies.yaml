@@ -2876,6 +2876,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - FirecrawlKey
                                         - GithubToken
                                         - GitlabToken
                                         - GoogleApiKey
@@ -5255,6 +5256,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - FirecrawlKey
                                         - GithubToken
                                         - GitlabToken
                                         - GoogleApiKey

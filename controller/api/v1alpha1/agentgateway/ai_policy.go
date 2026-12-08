@@ -125,6 +125,9 @@ const (
 
 	// Default regex matching for xAI API keys.
 	XAI_KEY BuiltIn = "XaiKey"
+
+	// Default regex matching for Firecrawl API keys.
+	FIRECRAWL_KEY BuiltIn = "FirecrawlKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

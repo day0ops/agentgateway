@@ -1944,6 +1944,7 @@ impl Policy {
 						Builtin::OpenRouterKey => &*pii::OPENROUTER_KEY,
 						Builtin::PerplexityKey => &*pii::PERPLEXITY_KEY,
 						Builtin::XaiKey => &*pii::XAI_KEY,
+						Builtin::FirecrawlKey => &*pii::FIRECRAWL_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2375,6 +2376,8 @@ pub enum Builtin {
 	PerplexityKey,
 	/// xAI API key pattern.
 	XaiKey,
+	/// Firecrawl API key pattern.
+	FirecrawlKey,
 }
 
 #[apply(schema!)]
@@ -3274,6 +3277,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("xai-{}", "Fake".repeat(20)),
 			"XAI_KEY",
 		),
+		(
+			Builtin::FirecrawlKey,
+			format!("fc-{0}0a1b4c3d8a1b2c3d{0}", "0a1b2c3d"),
+			"FIRECRAWL_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3461,6 +3469,10 @@ fn test_apply_prompt_guard_regex_sk_keys_labelled_by_vendor() {
 #[case::xai_key_model_name(
 	vec![RegexRule::Builtin { builtin: Builtin::XaiKey }],
 	"xai-grok-beta-model",
+)]
+#[case::firecrawl_key_not_uuid_v4(
+	vec![RegexRule::Builtin { builtin: Builtin::FirecrawlKey }],
+	"fc-0a1b2c3d0a1b2c3d0a1b2c3d0a1b2c3d",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(
