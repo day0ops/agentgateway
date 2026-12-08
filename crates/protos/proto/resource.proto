@@ -1384,6 +1384,7 @@ message BackendPolicySpec {
       IN_PAN = 25;
       AU_TFN = 26;
       AU_ABN = 27;
+      AU_MEDICARE = 28;
     }
 
     message RegexRule {

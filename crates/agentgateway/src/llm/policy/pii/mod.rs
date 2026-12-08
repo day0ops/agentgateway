@@ -7,6 +7,7 @@ use crate::llm::policy::pii::phone_recognizer::PhoneRecognizer;
 use crate::llm::policy::pii::recognizer::Recognizer;
 
 mod au_abn_recognizer;
+mod au_medicare_recognizer;
 mod au_tfn_recognizer;
 mod ca_sin_recognizer;
 mod checksum;
@@ -56,6 +57,9 @@ pub static AU_TFN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static AU_ABN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(au_abn_recognizer::AuAbnRecognizer::new()));
+
+pub static AU_MEDICARE: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(au_medicare_recognizer::AuMedicareRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

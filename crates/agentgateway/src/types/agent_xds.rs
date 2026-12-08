@@ -4585,6 +4585,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::AuAbn => {
 								llm::policy::Builtin::AuAbn
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::AuMedicare => {
+								llm::policy::Builtin::AuMedicare
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

@@ -98,6 +98,9 @@ const (
 
 	// Default regex matching for Australian ABNs (keyword needed if unspaced).
 	AU_ABN BuiltIn = "AuAbn"
+
+	// Default regex matching for AU Medicare numbers (keyword needed if unspaced).
+	AU_MEDICARE BuiltIn = "AuMedicare"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

@@ -2872,6 +2872,7 @@ spec:
                                           in the request or response are matched.
                                         enum:
                                         - AuAbn
+                                        - AuMedicare
                                         - AuTfn
                                         - CaSin
                                         - CreditCard
@@ -5242,6 +5243,7 @@ spec:
                                           in the request or response are matched.
                                         enum:
                                         - AuAbn
+                                        - AuMedicare
                                         - AuTfn
                                         - CaSin
                                         - CreditCard

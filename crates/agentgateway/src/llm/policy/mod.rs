@@ -1935,6 +1935,7 @@ impl Policy {
 						Builtin::InPan => &*pii::IN_PAN,
 						Builtin::AuTfn => &*pii::AU_TFN,
 						Builtin::AuAbn => &*pii::AU_ABN,
+						Builtin::AuMedicare => &*pii::AU_MEDICARE,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2348,6 +2349,8 @@ pub enum Builtin {
 	AuTfn,
 	/// Australian Business Number pattern. Unspaced numbers need a nearby keyword.
 	AuAbn,
+	/// Australian Medicare number pattern. Unspaced numbers need a nearby keyword.
+	AuMedicare,
 }
 
 #[apply(schema!)]
@@ -3234,6 +3237,16 @@ fn test_apply_prompt_guard_regex_national_ids() {
 			Builtin::AuAbn,
 			"order 51824753556 shipped",
 			"order 51824753556 shipped",
+		),
+		(
+			Builtin::AuMedicare,
+			"card 2123 45670 1",
+			"card <AU_MEDICARE>",
+		),
+		(
+			Builtin::AuMedicare,
+			"order 2123456701 shipped",
+			"order 2123456701 shipped",
 		),
 	];
 	for (builtin, input, expected) in cases {

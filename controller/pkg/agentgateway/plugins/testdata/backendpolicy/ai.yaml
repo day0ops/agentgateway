@@ -53,6 +53,7 @@ spec:
                 - InPan
                 - AuTfn
                 - AuAbn
+                - AuMedicare
               matches:
                 - 'bad.*'
           - webhook:
@@ -250,6 +251,7 @@ output:
                 - builtin: IN_PAN
                 - builtin: AU_TFN
                 - builtin: AU_ABN
+                - builtin: AU_MEDICARE
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

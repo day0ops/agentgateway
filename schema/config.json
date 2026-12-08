@@ -5950,6 +5950,11 @@
           "description": "Australian Business Number pattern. Unspaced numbers need a nearby keyword.",
           "type": "string",
           "const": "auAbn"
+        },
+        {
+          "description": "Australian Medicare number pattern. Unspaced numbers need a nearby keyword.",
+          "type": "string",
+          "const": "auMedicare"
         }
       ]
     },
