@@ -110,6 +110,9 @@ const (
 
 	// Default regex matching for Slack tokens, session cookies and webhook URLs.
 	SLACK_TOKEN BuiltIn = "SlackToken"
+
+	// Default regex matching for JSON Web Tokens.
+	JWT BuiltIn = "Jwt"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

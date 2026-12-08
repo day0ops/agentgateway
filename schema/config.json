@@ -5970,6 +5970,11 @@
           "description": "Slack token, session cookie or webhook URL pattern.",
           "type": "string",
           "const": "slackToken"
+        },
+        {
+          "description": "JSON Web Token pattern (JWS or JWE compact form).",
+          "type": "string",
+          "const": "jwt"
         }
       ]
     },

@@ -1,3 +1,6 @@
+use base64::Engine;
+use base64::prelude::BASE64_URL_SAFE_NO_PAD;
+
 use crate::llm::policy::pii::email_recognizer::EmailRecognizer;
 use crate::llm::policy::pii::pattern_recognizer::{Boundary, PatternOptions, PatternRecognizer};
 use crate::llm::policy::pii::phone_recognizer::{PhoneRecognizer, contains_date};
@@ -1156,6 +1159,63 @@ fn test_slack_token_recognizer() {
 			format!("https://hooks.slack.com/docs/{}", fake(6)),
 			token("d", fake(5)),
 			format!("a{}", token("b", format!("{}-{}", zeros(10), fake(6)))),
+		],
+	);
+}
+
+fn b64u(json: &str) -> String {
+	BASE64_URL_SAFE_NO_PAD.encode(json)
+}
+
+fn fake_jwt() -> String {
+	format!(
+		"{}.{}.{}",
+		b64u(r#"{"alg":"HS256","typ":"JWT"}"#),
+		b64u(r#"{"sub":"fake"}"#),
+		"FAKEsig0".repeat(5)
+	)
+}
+
+#[test]
+fn test_jwt_recognizer() {
+	let recognizer = jwt_recognizer::JwtRecognizer::new();
+	let payload = b64u(r#"{"sub":"fake"}"#);
+	let jwt = fake_jwt();
+	assert_secrets(
+		&recognizer,
+		&[
+			jwt.clone(),
+			format!("{}.{payload}.", b64u(r#"{"alg":"none"}"#)),
+			format!(
+				"{}..{}.{}.{}",
+				b64u(r#"{"alg":"dir","enc":"A256GCM"}"#),
+				"Fk".repeat(8),
+				"FAKEct00".repeat(4),
+				"Fk".repeat(11)
+			),
+		],
+	);
+	let header = format!("Authorization: Bearer {jwt}");
+	let sentence = format!("The token is {jwt}.");
+	assert_spans(&recognizer, &[(&header, &[&jwt]), (&sentence, &[&jwt])]);
+	assert_no_match(
+		&recognizer,
+		&[
+			format!(
+				"eyJ{}.{}.{}",
+				"x".repeat(20),
+				"y".repeat(20),
+				"z".repeat(20)
+			),
+			format!(
+				"{}.{payload}.{}",
+				b64u(r#"{"typ":"JWT","kid":"fake"}"#),
+				"FAKEsig0".repeat(5)
+			),
+			format!("{}.{payload}.sig", b64u(r#"{"alg":256,"typ":"JWT"}"#)),
+			format!("{}.{payload}.sig", b64u(r#"["alg","HS256","typ"]"#)),
+			format!("{}.{payload}", b64u(r#"{"alg":"HS256","typ":"JWT"}"#)),
+			format!("ghs_123456_{jwt}"),
 		],
 	);
 }

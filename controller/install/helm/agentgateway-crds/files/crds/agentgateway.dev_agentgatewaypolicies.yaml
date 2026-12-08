@@ -2880,6 +2880,7 @@ spec:
                                         - GitlabToken
                                         - GoogleApiKey
                                         - HuggingFaceToken
+                                        - Jwt
                                         - OpenAIKey
                                         - PhoneNumber
                                         - SlackToken
@@ -5254,6 +5255,7 @@ spec:
                                         - GitlabToken
                                         - GoogleApiKey
                                         - HuggingFaceToken
+                                        - Jwt
                                         - OpenAIKey
                                         - PhoneNumber
                                         - SlackToken

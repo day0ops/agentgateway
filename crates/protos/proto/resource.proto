@@ -1388,6 +1388,7 @@ message BackendPolicySpec {
       GITLAB_TOKEN = 13;
       HUGGINGFACE_TOKEN = 14;
       SLACK_TOKEN = 15;
+      JWT = 16;
     }
 
     message RegexRule {

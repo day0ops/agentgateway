@@ -266,6 +266,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.SLACK_TOKEN:
 		v = api.BackendPolicySpec_Ai_SLACK_TOKEN
 
+	case agentgateway.JWT:
+		v = api.BackendPolicySpec_Ai_JWT
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

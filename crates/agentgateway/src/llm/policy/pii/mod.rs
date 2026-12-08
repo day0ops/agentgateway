@@ -16,6 +16,7 @@ mod github_token_recognizer;
 mod gitlab_token_recognizer;
 mod google_api_key_recognizer;
 mod huggingface_token_recognizer;
+mod jwt_recognizer;
 mod numeric;
 mod openai_key_recognizer;
 mod pattern_recognizer;
@@ -71,6 +72,9 @@ pub static HUGGINGFACE_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> 
 
 pub static SLACK_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(slack_token_recognizer::SlackTokenRecognizer::new()));
+
+pub static JWT: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(jwt_recognizer::JwtRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

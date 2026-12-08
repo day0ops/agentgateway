@@ -1939,6 +1939,7 @@ impl Policy {
 						Builtin::GitlabToken => &*pii::GITLAB_TOKEN,
 						Builtin::HuggingFaceToken => &*pii::HUGGINGFACE_TOKEN,
 						Builtin::SlackToken => &*pii::SLACK_TOKEN,
+						Builtin::Jwt => &*pii::JWT,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2360,6 +2361,8 @@ pub enum Builtin {
 	HuggingFaceToken,
 	/// Slack token, session cookie or webhook URL pattern.
 	SlackToken,
+	/// JSON Web Token pattern (JWS or JWE compact form).
+	Jwt,
 }
 
 #[apply(schema!)]
@@ -3217,6 +3220,16 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("xox{}-{}-{}", "b", "0".repeat(12), "Fake".repeat(6)),
 			"SLACK_TOKEN",
 		),
+		(
+			Builtin::Jwt,
+			format!(
+				"{}.{}.{}",
+				"eyJhbGciOiJIUzI1NiJ9",
+				"eyJzdWIiOiJmYWtlIn0",
+				"FAKEsig0".repeat(5)
+			),
+			"JWT",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3263,6 +3276,33 @@ fn test_apply_prompt_guard_regex_phone_before_slack_token() {
 	assert_eq!(
 		mask_text(vec![phone, slack], &input),
 		"use <SLACK_TOKEN> here"
+	);
+}
+
+#[test]
+fn test_apply_prompt_guard_regex_jwt_inside_gitlab_token() {
+	let jwt = format!(
+		"{}.{}.{}",
+		"eyJhbGciOiJIUzI1NiJ9",
+		"eyJzdWIiOiJmYWtlIn0",
+		"FAKEsig0".repeat(5)
+	);
+	let jwt_rule = RegexRule::Builtin {
+		builtin: Builtin::Jwt,
+	};
+	let gitlab_rule = RegexRule::Builtin {
+		builtin: Builtin::GitlabToken,
+	};
+	assert_eq!(
+		mask_text(vec![jwt_rule.clone()], &format!("use gljsrt-{jwt} here")),
+		"use gljsrt-<JWT> here"
+	);
+	assert_eq!(
+		mask_text(
+			vec![jwt_rule, gitlab_rule],
+			&format!("use gljsrt-{jwt} here")
+		),
+		"use <GITLAB_TOKEN> here"
 	);
 }
 
@@ -3327,6 +3367,10 @@ fn test_apply_prompt_guard_regex_phone_before_slack_token() {
 #[case::slack_token_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::SlackToken }],
 	"xoxb-your-token-here-123",
+)]
+#[case::jwt_header_not_json(
+	vec![RegexRule::Builtin { builtin: Builtin::Jwt }],
+	"eyJxxxxxxxxxxxxxxxxxxxx.yyyyyyyy.zzzzzzzz",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(
