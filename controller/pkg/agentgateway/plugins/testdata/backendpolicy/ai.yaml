@@ -51,6 +51,7 @@ spec:
                 - SgNric
                 - InAadhaar
                 - InPan
+                - AuTfn
               matches:
                 - 'bad.*'
           - webhook:
@@ -246,6 +247,7 @@ output:
                 - builtin: SG_NRIC
                 - builtin: IN_AADHAAR
                 - builtin: IN_PAN
+                - builtin: AU_TFN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

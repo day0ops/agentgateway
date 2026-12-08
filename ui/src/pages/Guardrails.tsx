@@ -58,7 +58,8 @@ type BuiltinRule =
 	| 'url'
 	| 'sgNric'
 	| 'inAadhaar'
-	| 'inPan';
+	| 'inPan'
+	| 'auTfn';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -155,7 +156,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'url', label: 'URL' },
 	{ value: 'sgNric', label: 'SG NRIC' },
 	{ value: 'inAadhaar', label: 'IN Aadhaar' },
-	{ value: 'inPan', label: 'IN PAN' }
+	{ value: 'inPan', label: 'IN PAN' },
+	{ value: 'auTfn', label: 'AU TFN' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

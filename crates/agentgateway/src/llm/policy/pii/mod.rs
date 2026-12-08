@@ -6,6 +6,7 @@ use crate::llm::policy::pii::email_recognizer::EmailRecognizer;
 use crate::llm::policy::pii::phone_recognizer::PhoneRecognizer;
 use crate::llm::policy::pii::recognizer::Recognizer;
 
+mod au_tfn_recognizer;
 mod ca_sin_recognizer;
 mod checksum;
 mod context;
@@ -48,6 +49,9 @@ pub static IN_AADHAAR: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static IN_PAN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(in_pan_recognizer::InPanRecognizer::new()));
+
+pub static AU_TFN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(au_tfn_recognizer::AuTfnRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

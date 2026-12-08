@@ -1382,6 +1382,7 @@ message BackendPolicySpec {
       SG_NRIC = 23;
       IN_AADHAAR = 24;
       IN_PAN = 25;
+      AU_TFN = 26;
     }
 
     message RegexRule {

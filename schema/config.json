@@ -5940,6 +5940,11 @@
           "description": "Indian PAN pattern. Needs a nearby keyword such as `pan`.",
           "type": "string",
           "const": "inPan"
+        },
+        {
+          "description": "Australian Tax File Number pattern. Needs a nearby keyword such as `tfn`.",
+          "type": "string",
+          "const": "auTfn"
         }
       ]
     },

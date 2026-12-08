@@ -92,6 +92,9 @@ const (
 
 	// Default regex matching for Indian PANs (keyword needed).
 	IN_PAN BuiltIn = "InPan"
+
+	// Default regex matching for Australian Tax File Numbers (keyword needed).
+	AU_TFN BuiltIn = "AuTfn"
 )
 
 // Action to take if a regex pattern is matched in a request or response.
