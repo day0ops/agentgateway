@@ -7,6 +7,7 @@ use crate::llm::policy::pii::phone_recognizer::PhoneRecognizer;
 use crate::llm::policy::pii::recognizer::Recognizer;
 
 mod anthropic_key_recognizer;
+mod aws_access_key_recognizer;
 mod ca_sin_recognizer;
 mod checksum;
 mod credit_card_recognizer;
@@ -47,6 +48,9 @@ pub static ANTHROPIC_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static STRIPE_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(stripe_key_recognizer::StripeKeyRecognizer::new()));
+
+pub static AWS_ACCESS_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(aws_access_key_recognizer::AwsAccessKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

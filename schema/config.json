@@ -5940,6 +5940,11 @@
           "description": "Stripe secret, restricted or organization API key pattern.",
           "type": "string",
           "const": "stripeKey"
+        },
+        {
+          "description": "AWS access key ID pattern.",
+          "type": "string",
+          "const": "awsAccessKey"
         }
       ]
     },

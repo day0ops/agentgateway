@@ -92,6 +92,9 @@ const (
 
 	// Default regex matching for Stripe secret, restricted and organization API keys.
 	STRIPE_KEY BuiltIn = "StripeKey"
+
+	// Default regex matching for AWS access key IDs.
+	AWS_ACCESS_KEY BuiltIn = "AwsAccessKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

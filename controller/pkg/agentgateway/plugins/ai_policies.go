@@ -248,6 +248,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.STRIPE_KEY:
 		v = api.BackendPolicySpec_Ai_STRIPE_KEY
 
+	case agentgateway.AWS_ACCESS_KEY:
+		v = api.BackendPolicySpec_Ai_AWS_ACCESS_KEY
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

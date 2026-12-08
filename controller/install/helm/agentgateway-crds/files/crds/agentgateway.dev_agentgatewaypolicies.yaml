@@ -2872,6 +2872,7 @@ spec:
                                           in the request or response are matched.
                                         enum:
                                         - AnthropicKey
+                                        - AwsAccessKey
                                         - CaSin
                                         - CreditCard
                                         - Email
@@ -5240,6 +5241,7 @@ spec:
                                           in the request or response are matched.
                                         enum:
                                         - AnthropicKey
+                                        - AwsAccessKey
                                         - CaSin
                                         - CreditCard
                                         - Email

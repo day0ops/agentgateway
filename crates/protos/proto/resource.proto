@@ -1382,6 +1382,7 @@ message BackendPolicySpec {
       OPENAI_KEY = 7;
       ANTHROPIC_KEY = 8;
       STRIPE_KEY = 9;
+      AWS_ACCESS_KEY = 10;
     }
 
     message RegexRule {

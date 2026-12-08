@@ -1933,6 +1933,7 @@ impl Policy {
 						Builtin::OpenAIKey => &*pii::OPENAI_KEY,
 						Builtin::AnthropicKey => &*pii::ANTHROPIC_KEY,
 						Builtin::StripeKey => &*pii::STRIPE_KEY,
+						Builtin::AwsAccessKey => &*pii::AWS_ACCESS_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2342,6 +2343,8 @@ pub enum Builtin {
 	AnthropicKey,
 	/// Stripe secret, restricted or organization API key pattern.
 	StripeKey,
+	/// AWS access key ID pattern.
+	AwsAccessKey,
 }
 
 #[apply(schema!)]
@@ -3169,6 +3172,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("sk_{}_{}", "live", "Fake".repeat(6)),
 			"STRIPE_KEY",
 		),
+		(
+			Builtin::AwsAccessKey,
+			format!("AKIA{}7XYZ", "FAKE".repeat(3)),
+			"AWS_ACCESS_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3223,6 +3231,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::stripe_key_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::StripeKey }],
 	"sk_test_your_api_key_here",
+)]
+#[case::aws_access_key_docs_sample(
+	vec![RegexRule::Builtin { builtin: Builtin::AwsAccessKey }],
+	concat!("AKIA", "IOSFODNN7EXAMPLE"),
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

@@ -992,3 +992,23 @@ fn test_stripe_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_aws_access_key_recognizer() {
+	let recognizer = aws_access_key_recognizer::AwsAccessKeyRecognizer::new();
+	let key = |prefix: &str| format!("{prefix}{}7XYZ", "FAKE".repeat(3));
+	assert_secrets(
+		&recognizer,
+		&[key("AKIA"), key("ASIA"), key("ABIA"), key("ACCA")],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			format!("AKIA{}", "IOSFODNN7EXAMPLE"),
+			key("AIDA"),
+			format!("{}Q", key("AKIA")),
+			format!("X{}", key("AKIA")),
+			key("AKIA").to_lowercase(),
+		],
+	);
+}
