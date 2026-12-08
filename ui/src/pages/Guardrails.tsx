@@ -59,7 +59,8 @@ type BuiltinRule =
 	| 'openAIKey'
 	| 'anthropicKey'
 	| 'stripeKey'
-	| 'awsAccessKey';
+	| 'awsAccessKey'
+	| 'googleApiKey';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -157,7 +158,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'openAIKey', label: 'OpenAI key' },
 	{ value: 'anthropicKey', label: 'Anthropic key' },
 	{ value: 'stripeKey', label: 'Stripe key' },
-	{ value: 'awsAccessKey', label: 'AWS access key' }
+	{ value: 'awsAccessKey', label: 'AWS access key' },
+	{ value: 'googleApiKey', label: 'Google API key' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

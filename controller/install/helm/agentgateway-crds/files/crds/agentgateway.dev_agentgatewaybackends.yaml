@@ -3826,6 +3826,7 @@ spec:
                                                         - CaSin
                                                         - CreditCard
                                                         - Email
+                                                        - GoogleApiKey
                                                         - OpenAIKey
                                                         - PhoneNumber
                                                         - Ssn
@@ -6646,6 +6647,7 @@ spec:
                                                         - CaSin
                                                         - CreditCard
                                                         - Email
+                                                        - GoogleApiKey
                                                         - OpenAIKey
                                                         - PhoneNumber
                                                         - Ssn
@@ -15642,6 +15644,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - GoogleApiKey
                                         - OpenAIKey
                                         - PhoneNumber
                                         - Ssn
@@ -18011,6 +18014,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - GoogleApiKey
                                         - OpenAIKey
                                         - PhoneNumber
                                         - Ssn

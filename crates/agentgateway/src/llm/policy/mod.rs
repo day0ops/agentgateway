@@ -1934,6 +1934,7 @@ impl Policy {
 						Builtin::AnthropicKey => &*pii::ANTHROPIC_KEY,
 						Builtin::StripeKey => &*pii::STRIPE_KEY,
 						Builtin::AwsAccessKey => &*pii::AWS_ACCESS_KEY,
+						Builtin::GoogleApiKey => &*pii::GOOGLE_API_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2345,6 +2346,8 @@ pub enum Builtin {
 	StripeKey,
 	/// AWS access key ID pattern.
 	AwsAccessKey,
+	/// Google API key pattern.
+	GoogleApiKey,
 }
 
 #[apply(schema!)]
@@ -3177,6 +3180,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("AKIA{}7XYZ", "FAKE".repeat(3)),
 			"AWS_ACCESS_KEY",
 		),
+		(
+			Builtin::GoogleApiKey,
+			format!("AIzaSy{}Fak", "Fake".repeat(8)),
+			"GOOGLE_API_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3235,6 +3243,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::aws_access_key_docs_sample(
 	vec![RegexRule::Builtin { builtin: Builtin::AwsAccessKey }],
 	concat!("AKIA", "IOSFODNN7EXAMPLE"),
+)]
+#[case::google_api_key_short(
+	vec![RegexRule::Builtin { builtin: Builtin::GoogleApiKey }],
+	"AIzaSyFakeFake",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

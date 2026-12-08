@@ -1012,3 +1012,25 @@ fn test_aws_access_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_google_api_key_recognizer() {
+	let recognizer = google_api_key_recognizer::GoogleApiKeyRecognizer::new();
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("AIzaSy{}Fak", "Fake_-".repeat(5)),
+			format!("AIzaSy{}Fa-", "Fake_-".repeat(5)),
+			format!("AQ.Ab8RN6{}", fake(11)),
+		],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			"AIzaSyFakeFake".to_string(),
+			"AQ.short".to_string(),
+			format!("FAQ.{}", fake(12)),
+			format!("xAIzaSy{}Fak", "Fake_-".repeat(5)),
+		],
+	);
+}

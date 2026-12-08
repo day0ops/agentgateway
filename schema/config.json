@@ -5945,6 +5945,11 @@
           "description": "AWS access key ID pattern.",
           "type": "string",
           "const": "awsAccessKey"
+        },
+        {
+          "description": "Google API key pattern.",
+          "type": "string",
+          "const": "googleApiKey"
         }
       ]
     },

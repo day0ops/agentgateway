@@ -1383,6 +1383,7 @@ message BackendPolicySpec {
       ANTHROPIC_KEY = 8;
       STRIPE_KEY = 9;
       AWS_ACCESS_KEY = 10;
+      GOOGLE_API_KEY = 11;
     }
 
     message RegexRule {

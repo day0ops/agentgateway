@@ -95,6 +95,9 @@ const (
 
 	// Default regex matching for AWS access key IDs.
 	AWS_ACCESS_KEY BuiltIn = "AwsAccessKey"
+
+	// Default regex matching for Google API keys.
+	GOOGLE_API_KEY BuiltIn = "GoogleApiKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.
