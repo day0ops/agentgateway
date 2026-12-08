@@ -1383,6 +1383,7 @@ message BackendPolicySpec {
       IN_AADHAAR = 24;
       IN_PAN = 25;
       AU_TFN = 26;
+      AU_ABN = 27;
     }
 
     message RegexRule {

@@ -1934,6 +1934,7 @@ impl Policy {
 						Builtin::InAadhaar => &*pii::IN_AADHAAR,
 						Builtin::InPan => &*pii::IN_PAN,
 						Builtin::AuTfn => &*pii::AU_TFN,
+						Builtin::AuAbn => &*pii::AU_ABN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2345,6 +2346,8 @@ pub enum Builtin {
 	InPan,
 	/// Australian Tax File Number pattern. Needs a nearby keyword such as `tfn`.
 	AuTfn,
+	/// Australian Business Number pattern. Unspaced numbers need a nearby keyword.
+	AuAbn,
 }
 
 #[apply(schema!)]
@@ -3226,6 +3229,12 @@ fn test_apply_prompt_guard_regex_national_ids() {
 		(Builtin::InPan, "sku ABCPD1234E", "sku ABCPD1234E"),
 		(Builtin::AuTfn, "TFN 123 456 782", "TFN <AU_TFN>"),
 		(Builtin::AuTfn, "ref 123 456 782", "ref 123 456 782"),
+		(Builtin::AuAbn, "ABN 51 824 753 556", "ABN <AU_ABN>"),
+		(
+			Builtin::AuAbn,
+			"order 51824753556 shipped",
+			"order 51824753556 shipped",
+		),
 	];
 	for (builtin, input, expected) in cases {
 		let rules = RegexRules {

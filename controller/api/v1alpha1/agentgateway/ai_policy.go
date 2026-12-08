@@ -95,6 +95,9 @@ const (
 
 	// Default regex matching for Australian Tax File Numbers (keyword needed).
 	AU_TFN BuiltIn = "AuTfn"
+
+	// Default regex matching for Australian ABNs (keyword needed if unspaced).
+	AU_ABN BuiltIn = "AuAbn"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

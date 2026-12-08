@@ -52,6 +52,7 @@ spec:
                 - InAadhaar
                 - InPan
                 - AuTfn
+                - AuAbn
               matches:
                 - 'bad.*'
           - webhook:
@@ -248,6 +249,7 @@ output:
                 - builtin: IN_AADHAAR
                 - builtin: IN_PAN
                 - builtin: AU_TFN
+                - builtin: AU_ABN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

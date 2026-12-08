@@ -5945,6 +5945,11 @@
           "description": "Australian Tax File Number pattern. Needs a nearby keyword such as `tfn`.",
           "type": "string",
           "const": "auTfn"
+        },
+        {
+          "description": "Australian Business Number pattern. Unspaced numbers need a nearby keyword.",
+          "type": "string",
+          "const": "auAbn"
         }
       ]
     },

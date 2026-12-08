@@ -3821,6 +3821,7 @@ spec:
                                                           For example, if you specify `CreditCard`, any credit card numbers
                                                           in the request or response are matched.
                                                         enum:
+                                                        - AuAbn
                                                         - AuTfn
                                                         - CaSin
                                                         - CreditCard
@@ -6641,6 +6642,7 @@ spec:
                                                           For example, if you specify `CreditCard`, any credit card numbers
                                                           in the request or response are matched.
                                                         enum:
+                                                        - AuAbn
                                                         - AuTfn
                                                         - CaSin
                                                         - CreditCard
@@ -15637,6 +15639,7 @@ spec:
                                           For example, if you specify `CreditCard`, any credit card numbers
                                           in the request or response are matched.
                                         enum:
+                                        - AuAbn
                                         - AuTfn
                                         - CaSin
                                         - CreditCard
@@ -18006,6 +18009,7 @@ spec:
                                           For example, if you specify `CreditCard`, any credit card numbers
                                           in the request or response are matched.
                                         enum:
+                                        - AuAbn
                                         - AuTfn
                                         - CaSin
                                         - CreditCard
