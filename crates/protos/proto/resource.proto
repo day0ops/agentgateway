@@ -1380,6 +1380,7 @@ message BackendPolicySpec {
       CA_SIN = 5;
       URL = 6;
       SG_NRIC = 23;
+      IN_AADHAAR = 24;
     }
 
     message RegexRule {

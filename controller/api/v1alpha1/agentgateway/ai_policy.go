@@ -86,6 +86,9 @@ const (
 
 	// Default regex matching for Singapore NRIC and FIN numbers.
 	SG_NRIC BuiltIn = "SgNric"
+
+	// Default regex matching for Indian Aadhaar numbers (keyword needed if unspaced).
+	IN_AADHAAR BuiltIn = "InAadhaar"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

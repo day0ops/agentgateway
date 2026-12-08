@@ -242,6 +242,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.SG_NRIC:
 		v = api.BackendPolicySpec_Ai_SG_NRIC
 
+	case agentgateway.IN_AADHAAR:
+		v = api.BackendPolicySpec_Ai_IN_AADHAAR
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

@@ -49,7 +49,15 @@ import { cleanEmpty } from '@/policies/policyUtils';
 import { type SchemaHelp, useSchemaHelp } from '@/schemaHelp';
 import type { GatewayConfig, LlmGuardrail } from '@/types';
 
-type BuiltinRule = 'ssn' | 'creditCard' | 'phoneNumber' | 'email' | 'caSin' | 'url' | 'sgNric';
+type BuiltinRule =
+	| 'ssn'
+	| 'creditCard'
+	| 'phoneNumber'
+	| 'email'
+	| 'caSin'
+	| 'url'
+	| 'sgNric'
+	| 'inAadhaar';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -144,7 +152,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'ssn', label: 'SSN' },
 	{ value: 'caSin', label: 'CA SIN' },
 	{ value: 'url', label: 'URL' },
-	{ value: 'sgNric', label: 'SG NRIC' }
+	{ value: 'sgNric', label: 'SG NRIC' },
+	{ value: 'inAadhaar', label: 'IN Aadhaar' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

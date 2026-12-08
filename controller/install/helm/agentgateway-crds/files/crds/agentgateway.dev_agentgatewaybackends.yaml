@@ -3824,6 +3824,7 @@ spec:
                                                         - CaSin
                                                         - CreditCard
                                                         - Email
+                                                        - InAadhaar
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
@@ -6641,6 +6642,7 @@ spec:
                                                         - CaSin
                                                         - CreditCard
                                                         - Email
+                                                        - InAadhaar
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
@@ -15634,6 +15636,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - InAadhaar
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
@@ -18000,6 +18003,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - InAadhaar
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn

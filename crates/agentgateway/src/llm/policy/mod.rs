@@ -1931,6 +1931,7 @@ impl Policy {
 						Builtin::CaSin => &*pii::CA_SIN,
 						Builtin::Url => &*pii::URL,
 						Builtin::SgNric => &*pii::SG_NRIC,
+						Builtin::InAadhaar => &*pii::IN_AADHAAR,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2336,6 +2337,8 @@ pub enum Builtin {
 	Url,
 	/// Singapore NRIC and FIN pattern.
 	SgNric,
+	/// Indian Aadhaar number pattern. Unspaced numbers need a nearby keyword.
+	InAadhaar,
 }
 
 #[apply(schema!)]
@@ -3203,6 +3206,16 @@ fn test_apply_prompt_guard_regex_national_ids() {
 	let cases = [
 		(Builtin::SgNric, "id T9912345H.", "id <SG_NRIC>."),
 		(Builtin::SgNric, "id S1234567A.", "id S1234567A."),
+		(
+			Builtin::InAadhaar,
+			"aadhaar 2345 6789 0124",
+			"aadhaar <IN_AADHAAR>",
+		),
+		(
+			Builtin::InAadhaar,
+			"order 234567890124 shipped",
+			"order 234567890124 shipped",
+		),
 	];
 	for (builtin, input, expected) in cases {
 		let rules = RegexRules {

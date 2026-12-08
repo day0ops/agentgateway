@@ -5930,6 +5930,11 @@
           "description": "Singapore NRIC and FIN pattern.",
           "type": "string",
           "const": "sgNric"
+        },
+        {
+          "description": "Indian Aadhaar number pattern. Unspaced numbers need a nearby keyword.",
+          "type": "string",
+          "const": "inAadhaar"
         }
       ]
     },
