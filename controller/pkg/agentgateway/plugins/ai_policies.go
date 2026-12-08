@@ -257,6 +257,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.GITHUB_TOKEN:
 		v = api.BackendPolicySpec_Ai_GITHUB_TOKEN
 
+	case agentgateway.GITLAB_TOKEN:
+		v = api.BackendPolicySpec_Ai_GITLAB_TOKEN
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

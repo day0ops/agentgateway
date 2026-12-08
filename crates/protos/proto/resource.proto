@@ -1385,6 +1385,7 @@ message BackendPolicySpec {
       AWS_ACCESS_KEY = 10;
       GOOGLE_API_KEY = 11;
       GITHUB_TOKEN = 12;
+      GITLAB_TOKEN = 13;
     }
 
     message RegexRule {

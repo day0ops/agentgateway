@@ -5955,6 +5955,11 @@
           "description": "GitHub token pattern.",
           "type": "string",
           "const": "githubToken"
+        },
+        {
+          "description": "GitLab token pattern.",
+          "type": "string",
+          "const": "gitlabToken"
         }
       ]
     },

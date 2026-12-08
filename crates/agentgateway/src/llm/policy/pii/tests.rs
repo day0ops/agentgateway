@@ -1063,3 +1063,35 @@ fn test_github_token_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_gitlab_token_recognizer() {
+	let recognizer = gitlab_token_recognizer::GitlabTokenRecognizer::new();
+	let legacy = format!("glpat-{}", fake(5));
+	assert_secrets(
+		&recognizer,
+		&[
+			legacy.clone(),
+			format!("glpat-{}.01.0w1a2b3c4", fake(10)),
+			format!("glpat-{}.0w1a2b3c4", fake(10)),
+			format!("gldt-{}", fake(5)),
+			format!("glrt-t1_{}", fake(5)),
+			format!("glrtr-{}", fake(5)),
+			format!("glcbt-6f_{}", fake(5)),
+			format!("glagent-{}Fa", fake(12)),
+			format!("gljsrt-eyJ{}.eyJ{}.{}", fake(8), fake(8), fake(10)),
+		],
+	);
+	let sentence = format!("{legacy}. Next sentence");
+	let path = format!("{legacy}.directory");
+	assert_spans(&recognizer, &[(&sentence, &[&legacy]), (&path, &[&legacy])]);
+	assert_no_match(
+		&recognizer,
+		&[
+			"glpat-short".to_string(),
+			"glagent-install-script-for-kubernetes-cluster".to_string(),
+			"glib-compile-resources-and-schemas".to_string(),
+			format!("glxyz-{}", fake(5)),
+		],
+	);
+}

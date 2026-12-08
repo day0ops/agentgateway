@@ -4236,6 +4236,7 @@ spec:
                                     - CreditCard
                                     - Email
                                     - GithubToken
+                                    - GitlabToken
                                     - GoogleApiKey
                                     - OpenAIKey
                                     - PhoneNumber
@@ -6556,6 +6557,7 @@ spec:
                                     - CreditCard
                                     - Email
                                     - GithubToken
+                                    - GitlabToken
                                     - GoogleApiKey
                                     - OpenAIKey
                                     - PhoneNumber

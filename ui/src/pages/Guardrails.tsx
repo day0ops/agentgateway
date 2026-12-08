@@ -61,7 +61,8 @@ type BuiltinRule =
 	| 'stripeKey'
 	| 'awsAccessKey'
 	| 'googleApiKey'
-	| 'githubToken';
+	| 'githubToken'
+	| 'gitlabToken';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -161,7 +162,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'stripeKey', label: 'Stripe key' },
 	{ value: 'awsAccessKey', label: 'AWS access key' },
 	{ value: 'googleApiKey', label: 'Google API key' },
-	{ value: 'githubToken', label: 'GitHub token' }
+	{ value: 'githubToken', label: 'GitHub token' },
+	{ value: 'gitlabToken', label: 'GitLab token' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

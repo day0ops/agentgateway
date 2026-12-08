@@ -1936,6 +1936,7 @@ impl Policy {
 						Builtin::AwsAccessKey => &*pii::AWS_ACCESS_KEY,
 						Builtin::GoogleApiKey => &*pii::GOOGLE_API_KEY,
 						Builtin::GithubToken => &*pii::GITHUB_TOKEN,
+						Builtin::GitlabToken => &*pii::GITLAB_TOKEN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2351,6 +2352,8 @@ pub enum Builtin {
 	GoogleApiKey,
 	/// GitHub token pattern.
 	GithubToken,
+	/// GitLab token pattern.
+	GitlabToken,
 }
 
 #[apply(schema!)]
@@ -3193,6 +3196,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("ghp_{}", "Fake".repeat(9)),
 			"GITHUB_TOKEN",
 		),
+		(
+			Builtin::GitlabToken,
+			format!("glpat-{}", "Fake".repeat(5)),
+			"GITLAB_TOKEN",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3259,6 +3267,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::github_token_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::GithubToken }],
 	"ghp_your_token_here",
+)]
+#[case::gitlab_token_kebab_name(
+	vec![RegexRule::Builtin { builtin: Builtin::GitlabToken }],
+	"glagent-install-script-for-kubernetes-cluster",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

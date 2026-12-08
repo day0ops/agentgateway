@@ -101,6 +101,9 @@ const (
 
 	// Default regex matching for GitHub tokens.
 	GITHUB_TOKEN BuiltIn = "GithubToken"
+
+	// Default regex matching for GitLab tokens.
+	GITLAB_TOKEN BuiltIn = "GitlabToken"
 )
 
 // Action to take if a regex pattern is matched in a request or response.
