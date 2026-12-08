@@ -55,6 +55,7 @@ spec:
                 - GoogleApiKey
                 - GithubToken
                 - GitlabToken
+                - HuggingFaceToken
               matches:
                 - 'bad.*'
           - webhook:
@@ -254,6 +255,7 @@ output:
                 - builtin: GOOGLE_API_KEY
                 - builtin: GITHUB_TOKEN
                 - builtin: GITLAB_TOKEN
+                - builtin: HUGGINGFACE_TOKEN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

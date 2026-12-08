@@ -1386,6 +1386,7 @@ message BackendPolicySpec {
       GOOGLE_API_KEY = 11;
       GITHUB_TOKEN = 12;
       GITLAB_TOKEN = 13;
+      HUGGINGFACE_TOKEN = 14;
     }
 
     message RegexRule {

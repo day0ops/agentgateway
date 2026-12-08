@@ -15,6 +15,7 @@ mod email_recognizer;
 mod github_token_recognizer;
 mod gitlab_token_recognizer;
 mod google_api_key_recognizer;
+mod huggingface_token_recognizer;
 mod numeric;
 mod openai_key_recognizer;
 mod pattern_recognizer;
@@ -63,6 +64,9 @@ pub static GITHUB_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static GITLAB_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(gitlab_token_recognizer::GitlabTokenRecognizer::new()));
+
+pub static HUGGINGFACE_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(huggingface_token_recognizer::HuggingFaceTokenRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

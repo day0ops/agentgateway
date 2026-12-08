@@ -104,6 +104,9 @@ const (
 
 	// Default regex matching for GitLab tokens.
 	GITLAB_TOKEN BuiltIn = "GitlabToken"
+
+	// Default regex matching for Hugging Face tokens.
+	HUGGINGFACE_TOKEN BuiltIn = "HuggingFaceToken"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

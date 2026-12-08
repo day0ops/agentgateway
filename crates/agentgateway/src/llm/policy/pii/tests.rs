@@ -1095,3 +1095,23 @@ fn test_gitlab_token_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_huggingface_token_recognizer() {
+	let recognizer = huggingface_token_recognizer::HuggingFaceTokenRecognizer::new();
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("hf_{}Fa", fake(8)),
+			format!("api_org_{}Fa", fake(8)),
+		],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			"hf_hub_download".to_string(),
+			format!("hf_{}", fake(8)),
+			format!("chf_{}Fa", fake(8)),
+		],
+	);
+}

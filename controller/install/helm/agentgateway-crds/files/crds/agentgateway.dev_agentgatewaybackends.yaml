@@ -3829,6 +3829,7 @@ spec:
                                                         - GithubToken
                                                         - GitlabToken
                                                         - GoogleApiKey
+                                                        - HuggingFaceToken
                                                         - OpenAIKey
                                                         - PhoneNumber
                                                         - Ssn
@@ -6652,6 +6653,7 @@ spec:
                                                         - GithubToken
                                                         - GitlabToken
                                                         - GoogleApiKey
+                                                        - HuggingFaceToken
                                                         - OpenAIKey
                                                         - PhoneNumber
                                                         - Ssn
@@ -15651,6 +15653,7 @@ spec:
                                         - GithubToken
                                         - GitlabToken
                                         - GoogleApiKey
+                                        - HuggingFaceToken
                                         - OpenAIKey
                                         - PhoneNumber
                                         - Ssn
@@ -18023,6 +18026,7 @@ spec:
                                         - GithubToken
                                         - GitlabToken
                                         - GoogleApiKey
+                                        - HuggingFaceToken
                                         - OpenAIKey
                                         - PhoneNumber
                                         - Ssn

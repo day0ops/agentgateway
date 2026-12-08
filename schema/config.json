@@ -5960,6 +5960,11 @@
           "description": "GitLab token pattern.",
           "type": "string",
           "const": "gitlabToken"
+        },
+        {
+          "description": "Hugging Face token pattern.",
+          "type": "string",
+          "const": "huggingFaceToken"
         }
       ]
     },
