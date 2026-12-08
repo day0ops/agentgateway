@@ -101,6 +101,9 @@ const (
 
 	// Default regex matching for AU Medicare numbers (keyword needed if unspaced).
 	AU_MEDICARE BuiltIn = "AuMedicare"
+
+	// Default regex matching for UK NINOs (keyword needed if lowercase).
+	UK_NINO BuiltIn = "UkNino"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

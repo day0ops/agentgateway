@@ -1210,3 +1210,45 @@ fn test_au_medicare_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_uk_nino_recognizer() {
+	let recognizer = uk_nino_recognizer::UkNinoRecognizer::new();
+	assert_spans(
+		&recognizer,
+		&[
+			("NINO AB123456C.", &["AB123456C"]),
+			("NINO AB 12 34 56 C", &["AB 12 34 56 C"]),
+			("CE 12 34 56 A", &["CE 12 34 56 A"]),
+			("my ni number is ab123456c", &["ab123456c"]),
+			("nino: ce 12 34 56 a", &["ce 12 34 56 a"]),
+			("NINumber: ab123456c", &["ab123456c"]),
+			("ref AB123456 A new order", &[]),
+			("nino ab123456 a new order", &[]),
+			("AB 123456 C", &[]),
+			("AB 12 34 56C", &[]),
+			("commit ce123456a", &[]),
+			("ab123456c", &[]),
+			("NINO Ab123456c", &[]),
+			("QQ123456C", &[]),
+			("nino qq123456c", &[]),
+			("AB123456E", &[]),
+			("AB123456", &[]),
+			("AB1234567C", &[]),
+			("XAB123456C", &[]),
+			("AB123456CX", &[]),
+			("\u{212A}A123456A", &[]),
+			("A\u{17F}123456A", &[]),
+			("AB \u{661}\u{662} 34 56 C", &[]),
+		],
+	);
+
+	let unused = [
+		"BG", "GB", "NK", "KN", "TN", "NT", "ZZ", "DA", "FA", "IA", "QA", "UA", "VA", "AD", "AF", "AI",
+		"AO", "AQ", "AU", "AV",
+	];
+	for prefix in unused {
+		let text = format!("{prefix}123456A");
+		assert!(recognizer.recognize(&text).is_empty(), "{text}");
+	}
+}

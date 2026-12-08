@@ -5955,6 +5955,11 @@
           "description": "Australian Medicare number pattern. Unspaced numbers need a nearby keyword.",
           "type": "string",
           "const": "auMedicare"
+        },
+        {
+          "description": "UK National Insurance number pattern. Lowercase numbers need a nearby keyword.",
+          "type": "string",
+          "const": "ukNino"
         }
       ]
     },

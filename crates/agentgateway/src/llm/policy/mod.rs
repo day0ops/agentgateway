@@ -1936,6 +1936,7 @@ impl Policy {
 						Builtin::AuTfn => &*pii::AU_TFN,
 						Builtin::AuAbn => &*pii::AU_ABN,
 						Builtin::AuMedicare => &*pii::AU_MEDICARE,
+						Builtin::UkNino => &*pii::UK_NINO,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2351,6 +2352,8 @@ pub enum Builtin {
 	AuAbn,
 	/// Australian Medicare number pattern. Unspaced numbers need a nearby keyword.
 	AuMedicare,
+	/// UK National Insurance number pattern. Lowercase numbers need a nearby keyword.
+	UkNino,
 }
 
 #[apply(schema!)]
@@ -3248,6 +3251,8 @@ fn test_apply_prompt_guard_regex_national_ids() {
 			"order 2123456701 shipped",
 			"order 2123456701 shipped",
 		),
+		(Builtin::UkNino, "NINO AB123456C", "NINO <UK_NINO>"),
+		(Builtin::UkNino, "commit ce123456a", "commit ce123456a"),
 	];
 	for (builtin, input, expected) in cases {
 		let rules = RegexRules {

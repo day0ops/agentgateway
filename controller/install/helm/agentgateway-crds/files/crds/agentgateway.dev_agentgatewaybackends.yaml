@@ -3832,6 +3832,7 @@ spec:
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
+                                                        - UkNino
                                                         - Url
                                                         type: string
                                                       type: array
@@ -6654,6 +6655,7 @@ spec:
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
+                                                        - UkNino
                                                         - Url
                                                         type: string
                                                       type: array
@@ -15652,6 +15654,7 @@ spec:
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
+                                        - UkNino
                                         - Url
                                         type: string
                                       type: array
@@ -18023,6 +18026,7 @@ spec:
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
+                                        - UkNino
                                         - Url
                                         type: string
                                       type: array
