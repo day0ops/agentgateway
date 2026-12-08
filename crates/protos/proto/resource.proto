@@ -1387,6 +1387,7 @@ message BackendPolicySpec {
       AU_MEDICARE = 28;
       UK_NINO = 29;
       UK_NHS = 30;
+      KR_RRN = 31;
     }
 
     message RegexRule {

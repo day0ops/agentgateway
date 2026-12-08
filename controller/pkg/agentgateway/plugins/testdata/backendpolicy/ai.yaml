@@ -56,6 +56,7 @@ spec:
                 - AuMedicare
                 - UkNino
                 - UkNhs
+                - KrRrn
               matches:
                 - 'bad.*'
           - webhook:
@@ -256,6 +257,7 @@ output:
                 - builtin: AU_MEDICARE
                 - builtin: UK_NINO
                 - builtin: UK_NHS
+                - builtin: KR_RRN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

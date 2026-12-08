@@ -107,6 +107,9 @@ const (
 
 	// Default regex matching for UK NHS numbers (keyword needed).
 	UK_NHS BuiltIn = "UkNhs"
+
+	// Default regex matching for South Korean RRNs (keyword needed if unhyphenated).
+	KR_RRN BuiltIn = "KrRrn"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

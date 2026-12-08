@@ -5965,6 +5965,11 @@
           "description": "UK NHS number pattern. Needs a nearby keyword such as `nhs`.",
           "type": "string",
           "const": "ukNhs"
+        },
+        {
+          "description": "South Korean RRN pattern. Unhyphenated numbers need a nearby keyword.",
+          "type": "string",
+          "const": "krRrn"
         }
       ]
     },

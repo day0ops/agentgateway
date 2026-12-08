@@ -16,6 +16,7 @@ mod credit_card_recognizer;
 mod email_recognizer;
 mod in_aadhaar_recognizer;
 mod in_pan_recognizer;
+mod kr_rrn_recognizer;
 mod numeric;
 mod pattern_recognizer;
 mod phone_recognizer;
@@ -68,6 +69,9 @@ pub static UK_NINO: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static UK_NHS: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(uk_nhs_recognizer::UkNhsRecognizer::new()));
+
+pub static KR_RRN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(kr_rrn_recognizer::KrRrnRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

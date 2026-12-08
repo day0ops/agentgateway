@@ -3829,6 +3829,7 @@ spec:
                                                         - Email
                                                         - InAadhaar
                                                         - InPan
+                                                        - KrRrn
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
@@ -6653,6 +6654,7 @@ spec:
                                                         - Email
                                                         - InAadhaar
                                                         - InPan
+                                                        - KrRrn
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
@@ -15653,6 +15655,7 @@ spec:
                                         - Email
                                         - InAadhaar
                                         - InPan
+                                        - KrRrn
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
@@ -18026,6 +18029,7 @@ spec:
                                         - Email
                                         - InAadhaar
                                         - InPan
+                                        - KrRrn
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn

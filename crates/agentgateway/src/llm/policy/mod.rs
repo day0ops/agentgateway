@@ -1938,6 +1938,7 @@ impl Policy {
 						Builtin::AuMedicare => &*pii::AU_MEDICARE,
 						Builtin::UkNino => &*pii::UK_NINO,
 						Builtin::UkNhs => &*pii::UK_NHS,
+						Builtin::KrRrn => &*pii::KR_RRN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2357,6 +2358,8 @@ pub enum Builtin {
 	UkNino,
 	/// UK NHS number pattern. Needs a nearby keyword such as `nhs`.
 	UkNhs,
+	/// South Korean RRN pattern. Unhyphenated numbers need a nearby keyword.
+	KrRrn,
 }
 
 #[apply(schema!)]
@@ -3274,6 +3277,12 @@ fn test_apply_prompt_guard_regex_national_ids() {
 		(Builtin::UkNino, "commit ce123456a", "commit ce123456a"),
 		(Builtin::UkNhs, "NHS 999 000 0018", "NHS <UK_NHS>"),
 		(Builtin::UkNhs, "Call 999 000 0018", "Call 999 000 0018"),
+		(Builtin::KrRrn, "RRN 990101-3234567", "RRN <KR_RRN>"),
+		(
+			Builtin::KrRrn,
+			"order 9901013234567 shipped",
+			"order 9901013234567 shipped",
+		),
 	];
 	for (builtin, input, expected) in cases {
 		let rules = RegexRules {
