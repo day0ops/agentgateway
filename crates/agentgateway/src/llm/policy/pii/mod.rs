@@ -12,6 +12,7 @@ mod context;
 mod credit_card_recognizer;
 mod email_recognizer;
 mod in_aadhaar_recognizer;
+mod in_pan_recognizer;
 mod numeric;
 mod pattern_recognizer;
 mod phone_recognizer;
@@ -44,6 +45,9 @@ pub static SG_NRIC: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static IN_AADHAAR: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(in_aadhaar_recognizer::InAadhaarRecognizer::new()));
+
+pub static IN_PAN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(in_pan_recognizer::InPanRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

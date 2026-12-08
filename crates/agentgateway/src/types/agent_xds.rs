@@ -4576,6 +4576,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::InAadhaar => {
 								llm::policy::Builtin::InAadhaar
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::InPan => {
+								llm::policy::Builtin::InPan
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

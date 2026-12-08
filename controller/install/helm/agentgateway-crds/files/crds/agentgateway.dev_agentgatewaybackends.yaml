@@ -3825,6 +3825,7 @@ spec:
                                                         - CreditCard
                                                         - Email
                                                         - InAadhaar
+                                                        - InPan
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
@@ -6643,6 +6644,7 @@ spec:
                                                         - CreditCard
                                                         - Email
                                                         - InAadhaar
+                                                        - InPan
                                                         - PhoneNumber
                                                         - SgNric
                                                         - Ssn
@@ -15637,6 +15639,7 @@ spec:
                                         - CreditCard
                                         - Email
                                         - InAadhaar
+                                        - InPan
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn
@@ -18004,6 +18007,7 @@ spec:
                                         - CreditCard
                                         - Email
                                         - InAadhaar
+                                        - InPan
                                         - PhoneNumber
                                         - SgNric
                                         - Ssn

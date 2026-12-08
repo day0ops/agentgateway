@@ -5935,6 +5935,11 @@
           "description": "Indian Aadhaar number pattern. Unspaced numbers need a nearby keyword.",
           "type": "string",
           "const": "inAadhaar"
+        },
+        {
+          "description": "Indian PAN pattern. Needs a nearby keyword such as `pan`.",
+          "type": "string",
+          "const": "inPan"
         }
       ]
     },

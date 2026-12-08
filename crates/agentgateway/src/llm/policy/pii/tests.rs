@@ -1097,3 +1097,31 @@ fn test_in_aadhaar_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_in_pan_recognizer() {
+	let recognizer = in_pan_recognizer::InPanRecognizer::new();
+	assert_spans(
+		&recognizer,
+		&[
+			("PAN ABCPD1234E", &["ABCPD1234E"]),
+			("pan: AAACB1234Z", &["AAACB1234Z"]),
+			("ABCPD1234E is my permanent account number", &["ABCPD1234E"]),
+			(
+				"PAN ABCPD1234E, also AAAHA0001A.",
+				&["ABCPD1234E", "AAAHA0001A"],
+			),
+			("ABCPD1234E", &[]),
+			("sku ABCPD1234E shipped", &[]),
+			("company ABCPD1234E", &[]),
+			("PAN ABCXD1234E", &[]),
+			("PAN ABCKD1234E", &[]),
+			("PAN ABCPD0000E", &[]),
+			("PAN abcpd1234e", &[]),
+			("PAN ABCPD123E", &[]),
+			("PAN ABCPD12345E", &[]),
+			("PAN XABCPD1234E", &[]),
+			("PAN ABCPD\u{661}\u{662}\u{663}\u{664}E", &[]),
+		],
+	);
+}

@@ -50,6 +50,7 @@ spec:
                 - Url
                 - SgNric
                 - InAadhaar
+                - InPan
               matches:
                 - 'bad.*'
           - webhook:
@@ -244,6 +245,7 @@ output:
                 - builtin: URL
                 - builtin: SG_NRIC
                 - builtin: IN_AADHAAR
+                - builtin: IN_PAN
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

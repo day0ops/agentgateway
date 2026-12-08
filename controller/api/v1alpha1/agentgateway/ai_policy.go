@@ -89,6 +89,9 @@ const (
 
 	// Default regex matching for Indian Aadhaar numbers (keyword needed if unspaced).
 	IN_AADHAAR BuiltIn = "InAadhaar"
+
+	// Default regex matching for Indian PANs (keyword needed).
+	IN_PAN BuiltIn = "InPan"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

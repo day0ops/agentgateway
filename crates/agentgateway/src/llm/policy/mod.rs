@@ -1932,6 +1932,7 @@ impl Policy {
 						Builtin::Url => &*pii::URL,
 						Builtin::SgNric => &*pii::SG_NRIC,
 						Builtin::InAadhaar => &*pii::IN_AADHAAR,
+						Builtin::InPan => &*pii::IN_PAN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2339,6 +2340,8 @@ pub enum Builtin {
 	SgNric,
 	/// Indian Aadhaar number pattern. Unspaced numbers need a nearby keyword.
 	InAadhaar,
+	/// Indian PAN pattern. Needs a nearby keyword such as `pan`.
+	InPan,
 }
 
 #[apply(schema!)]
@@ -3216,6 +3219,8 @@ fn test_apply_prompt_guard_regex_national_ids() {
 			"order 234567890124 shipped",
 			"order 234567890124 shipped",
 		),
+		(Builtin::InPan, "PAN ABCPD1234E", "PAN <IN_PAN>"),
+		(Builtin::InPan, "sku ABCPD1234E", "sku ABCPD1234E"),
 	];
 	for (builtin, input, expected) in cases {
 		let rules = RegexRules {
