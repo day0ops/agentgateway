@@ -5930,6 +5930,11 @@
           "description": "OpenAI API key pattern.",
           "type": "string",
           "const": "openAIKey"
+        },
+        {
+          "description": "Anthropic API key pattern.",
+          "type": "string",
+          "const": "anthropicKey"
         }
       ]
     },

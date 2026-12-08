@@ -6,6 +6,7 @@ use crate::llm::policy::pii::email_recognizer::EmailRecognizer;
 use crate::llm::policy::pii::phone_recognizer::PhoneRecognizer;
 use crate::llm::policy::pii::recognizer::Recognizer;
 
+mod anthropic_key_recognizer;
 mod ca_sin_recognizer;
 mod checksum;
 mod credit_card_recognizer;
@@ -39,6 +40,9 @@ pub static URL: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static OPENAI_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(openai_key_recognizer::OpenAIKeyRecognizer::new()));
+
+pub static ANTHROPIC_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(anthropic_key_recognizer::AnthropicKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

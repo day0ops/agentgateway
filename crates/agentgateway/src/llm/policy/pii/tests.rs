@@ -944,3 +944,25 @@ fn test_openai_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_anthropic_key_recognizer() {
+	let recognizer = anthropic_key_recognizer::AnthropicKeyRecognizer::new();
+	let keys = [
+		format!("sk-ant-api03-{}FakAA", "Fake_-".repeat(15)),
+		format!("sk-ant-admin01-{}FakAA", "Fake_-".repeat(15)),
+		format!("sk-ant-oat01-{}", fake(22)),
+	];
+	assert_secrets(&recognizer, &keys);
+	assert_no_match(
+		&recognizer,
+		&[
+			"sk-ant-api03-short".to_string(),
+			"sk-ant-api03-your-api-key-goes-here".to_string(),
+			format!("sk-ant-api03-{}", fake(19)),
+			format!("sk-ant-{}", fake(10)),
+			format!("sk-proj-{}", fake(12)),
+		],
+	);
+	assert_no_match(&openai_key_recognizer::OpenAIKeyRecognizer::new(), &keys);
+}

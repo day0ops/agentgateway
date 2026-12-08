@@ -1931,6 +1931,7 @@ impl Policy {
 						Builtin::CaSin => &*pii::CA_SIN,
 						Builtin::Url => &*pii::URL,
 						Builtin::OpenAIKey => &*pii::OPENAI_KEY,
+						Builtin::AnthropicKey => &*pii::ANTHROPIC_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2336,6 +2337,8 @@ pub enum Builtin {
 	Url,
 	/// OpenAI API key pattern.
 	OpenAIKey,
+	/// Anthropic API key pattern.
+	AnthropicKey,
 }
 
 #[apply(schema!)]
@@ -3147,11 +3150,18 @@ fn test_apply_prompt_guard_regex_mask(
 #[test]
 fn test_apply_prompt_guard_regex_mask_secrets() {
 	// built at runtime so no token-shaped literal sits in the source
-	let cases = [(
-		Builtin::OpenAIKey,
-		format!("sk-proj-{}", "Fake".repeat(30)),
-		"OPENAI_KEY",
-	)];
+	let cases = [
+		(
+			Builtin::OpenAIKey,
+			format!("sk-proj-{}", "Fake".repeat(30)),
+			"OPENAI_KEY",
+		),
+		(
+			Builtin::AnthropicKey,
+			format!("sk-ant-api03-{}", "Fake".repeat(24)),
+			"ANTHROPIC_KEY",
+		),
+	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
 			&format!("use {secret} here"),
@@ -3197,6 +3207,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::openai_key_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::OpenAIKey }],
 	"sk-proj-replace-this-with-your-openai-project-api-key-value",
+)]
+#[case::anthropic_key_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::AnthropicKey }],
+	"sk-ant-api03-your-api-key-goes-here",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

@@ -86,6 +86,9 @@ const (
 
 	// Default regex matching for OpenAI API keys.
 	OPENAI_KEY BuiltIn = "OpenAIKey"
+
+	// Default regex matching for Anthropic API keys.
+	ANTHROPIC_KEY BuiltIn = "AnthropicKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

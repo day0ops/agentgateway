@@ -2871,6 +2871,7 @@ spec:
                                           For example, if you specify `CreditCard`, any credit card numbers
                                           in the request or response are matched.
                                         enum:
+                                        - AnthropicKey
                                         - CaSin
                                         - CreditCard
                                         - Email
@@ -5237,6 +5238,7 @@ spec:
                                           For example, if you specify `CreditCard`, any credit card numbers
                                           in the request or response are matched.
                                         enum:
+                                        - AnthropicKey
                                         - CaSin
                                         - CreditCard
                                         - Email
