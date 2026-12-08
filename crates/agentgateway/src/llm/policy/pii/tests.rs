@@ -966,3 +966,29 @@ fn test_anthropic_key_recognizer() {
 	);
 	assert_no_match(&openai_key_recognizer::OpenAIKeyRecognizer::new(), &keys);
 }
+
+#[test]
+fn test_stripe_key_recognizer() {
+	let recognizer = stripe_key_recognizer::StripeKeyRecognizer::new();
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("sk_{}_{}", "live", fake(6)),
+			format!("sk_{}_{}", "test", fake(6)),
+			format!("rk_{}_{}", "live", fake(6)),
+			format!("rk_{}_{}", "test", fake(6)),
+			format!("sk_org_{}_{}", "live", fake(6)),
+		],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			format!("pk_{}_{}", "live", fake(6)),
+			"sk_test_your_key".to_string(),
+			"sk_test_your_api_key_here".to_string(),
+			"sk_test_51Mabc_secret_and_more_words_here".to_string(),
+			"sk_live_short".to_string(),
+			format!("task_{}_{}", "live", fake(6)),
+		],
+	);
+}

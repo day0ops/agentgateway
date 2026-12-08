@@ -57,7 +57,8 @@ type BuiltinRule =
 	| 'caSin'
 	| 'url'
 	| 'openAIKey'
-	| 'anthropicKey';
+	| 'anthropicKey'
+	| 'stripeKey';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -153,7 +154,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'caSin', label: 'CA SIN' },
 	{ value: 'url', label: 'URL' },
 	{ value: 'openAIKey', label: 'OpenAI key' },
-	{ value: 'anthropicKey', label: 'Anthropic key' }
+	{ value: 'anthropicKey', label: 'Anthropic key' },
+	{ value: 'stripeKey', label: 'Stripe key' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

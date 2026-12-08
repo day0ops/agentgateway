@@ -17,6 +17,7 @@ mod pattern_recognizer;
 mod phone_recognizer;
 mod recognizer;
 mod recognizer_result;
+mod stripe_key_recognizer;
 mod url_recognizer;
 mod us_ssn_recognizer;
 
@@ -43,6 +44,9 @@ pub static OPENAI_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static ANTHROPIC_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(anthropic_key_recognizer::AnthropicKeyRecognizer::new()));
+
+pub static STRIPE_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(stripe_key_recognizer::StripeKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

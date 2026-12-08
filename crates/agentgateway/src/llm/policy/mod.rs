@@ -1932,6 +1932,7 @@ impl Policy {
 						Builtin::Url => &*pii::URL,
 						Builtin::OpenAIKey => &*pii::OPENAI_KEY,
 						Builtin::AnthropicKey => &*pii::ANTHROPIC_KEY,
+						Builtin::StripeKey => &*pii::STRIPE_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2339,6 +2340,8 @@ pub enum Builtin {
 	OpenAIKey,
 	/// Anthropic API key pattern.
 	AnthropicKey,
+	/// Stripe secret, restricted or organization API key pattern.
+	StripeKey,
 }
 
 #[apply(schema!)]
@@ -3161,6 +3164,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("sk-ant-api03-{}", "Fake".repeat(24)),
 			"ANTHROPIC_KEY",
 		),
+		(
+			Builtin::StripeKey,
+			format!("sk_{}_{}", "live", "Fake".repeat(6)),
+			"STRIPE_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3211,6 +3219,10 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 #[case::anthropic_key_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::AnthropicKey }],
 	"sk-ant-api03-your-api-key-goes-here",
+)]
+#[case::stripe_key_placeholder(
+	vec![RegexRule::Builtin { builtin: Builtin::StripeKey }],
+	"sk_test_your_api_key_here",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

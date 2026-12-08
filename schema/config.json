@@ -5935,6 +5935,11 @@
           "description": "Anthropic API key pattern.",
           "type": "string",
           "const": "anthropicKey"
+        },
+        {
+          "description": "Stripe secret, restricted or organization API key pattern.",
+          "type": "string",
+          "const": "stripeKey"
         }
       ]
     },

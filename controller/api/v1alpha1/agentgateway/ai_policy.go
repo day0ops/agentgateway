@@ -89,6 +89,9 @@ const (
 
 	// Default regex matching for Anthropic API keys.
 	ANTHROPIC_KEY BuiltIn = "AnthropicKey"
+
+	// Default regex matching for Stripe secret, restricted and organization API keys.
+	STRIPE_KEY BuiltIn = "StripeKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

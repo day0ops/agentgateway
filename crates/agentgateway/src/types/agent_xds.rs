@@ -4576,6 +4576,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::AnthropicKey => {
 								llm::policy::Builtin::AnthropicKey
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::StripeKey => {
+								llm::policy::Builtin::StripeKey
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

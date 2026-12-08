@@ -245,6 +245,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.ANTHROPIC_KEY:
 		v = api.BackendPolicySpec_Ai_ANTHROPIC_KEY
 
+	case agentgateway.STRIPE_KEY:
+		v = api.BackendPolicySpec_Ai_STRIPE_KEY
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

@@ -2878,6 +2878,7 @@ spec:
                                         - OpenAIKey
                                         - PhoneNumber
                                         - Ssn
+                                        - StripeKey
                                         - Url
                                         type: string
                                       type: array
@@ -5245,6 +5246,7 @@ spec:
                                         - OpenAIKey
                                         - PhoneNumber
                                         - Ssn
+                                        - StripeKey
                                         - Url
                                         type: string
                                       type: array
