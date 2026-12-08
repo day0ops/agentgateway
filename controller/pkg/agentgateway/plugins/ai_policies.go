@@ -266,6 +266,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.KR_RRN:
 		v = api.BackendPolicySpec_Ai_KR_RRN
 
+	case agentgateway.IBAN:
+		v = api.BackendPolicySpec_Ai_IBAN
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

@@ -1721,6 +1721,7 @@ const (
 	BackendPolicySpec_Ai_UK_NINO             BackendPolicySpec_Ai_BuiltinRegexRule = 29
 	BackendPolicySpec_Ai_UK_NHS              BackendPolicySpec_Ai_BuiltinRegexRule = 30
 	BackendPolicySpec_Ai_KR_RRN              BackendPolicySpec_Ai_BuiltinRegexRule = 31
+	BackendPolicySpec_Ai_IBAN                BackendPolicySpec_Ai_BuiltinRegexRule = 32
 )
 
 // Enum value maps for BackendPolicySpec_Ai_BuiltinRegexRule.
@@ -1742,6 +1743,7 @@ var (
 		29: "UK_NINO",
 		30: "UK_NHS",
 		31: "KR_RRN",
+		32: "IBAN",
 	}
 	BackendPolicySpec_Ai_BuiltinRegexRule_value = map[string]int32{
 		"BUILTIN_UNSPECIFIED": 0,
@@ -1760,6 +1762,7 @@ var (
 		"UK_NINO":             29,
 		"UK_NHS":              30,
 		"KR_RRN":              31,
+		"IBAN":                32,
 	}
 )
 
@@ -20391,7 +20394,7 @@ const file_resource_proto_rawDesc = "" +
 	"\vPolicyPhase\x12\t\n" +
 	"\x05ROUTE\x10\x00\x12\v\n" +
 	"\aGATEWAY\x10\x01B\x06\n" +
-	"\x04kindJ\x04\b\x19\x10\x1a\"\xfay\n" +
+	"\x04kindJ\x04\b\x19\x10\x1a\"\x84z\n" +
 	"\x11BackendPolicySpec\x12D\n" +
 	"\x03a2a\x18\x01 \x01(\v20.agentgateway.dev.resource.BackendPolicySpec.A2aH\x00R\x03a2a\x12l\n" +
 	"\x11inference_routing\x18\x02 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.InferenceRoutingH\x00R\x10inferenceRouting\x12Z\n" +
@@ -20418,7 +20421,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x10session_affinity\x18\x14 \x01(\v2<.agentgateway.dev.resource.BackendPolicySpec.SessionAffinityH\x00R\x0fsessionAffinity\x12H\n" +
 	"\vurl_rewrite\x18\x15 \x01(\v2%.agentgateway.dev.resource.UrlRewriteH\x00R\n" +
 	"urlRewrite\x128\n" +
-	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xcfB\n" +
+	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xd9B\n" +
 	"\x02Ai\x12^\n" +
 	"\fprompt_guard\x18\x01 \x01(\v2;.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuardR\vpromptGuard\x12Y\n" +
 	"\bdefaults\x18\x02 \x03(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntryR\bdefaults\x12\\\n" +
@@ -20579,7 +20582,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1at\n" +
 	"\vRoutesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12O\n" +
-	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\xee\x01\n" +
+	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\xf8\x01\n" +
 	"\x10BuiltinRegexRule\x12\x17\n" +
 	"\x13BUILTIN_UNSPECIFIED\x10\x00\x12\a\n" +
 	"\x03SSN\x10\x01\x12\x0f\n" +
@@ -20603,7 +20606,8 @@ const file_resource_proto_rawDesc = "" +
 	"\n" +
 	"\x06UK_NHS\x10\x1e\x12\n" +
 	"\n" +
-	"\x06KR_RRN\x10\x1f\"E\n" +
+	"\x06KR_RRN\x10\x1f\x12\b\n" +
+	"\x04IBAN\x10 \"E\n" +
 	"\n" +
 	"ActionKind\x12\x16\n" +
 	"\x12ACTION_UNSPECIFIED\x10\x00\x12\b\n" +

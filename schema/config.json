@@ -5970,6 +5970,11 @@
           "description": "South Korean RRN pattern. Unhyphenated numbers need a nearby keyword.",
           "type": "string",
           "const": "krRrn"
+        },
+        {
+          "description": "IBAN pattern, checked against the country length and checksum.",
+          "type": "string",
+          "const": "iban"
         }
       ]
     },

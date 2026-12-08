@@ -110,6 +110,9 @@ const (
 
 	// Default regex matching for South Korean RRNs (keyword needed if unhyphenated).
 	KR_RRN BuiltIn = "KrRrn"
+
+	// Default regex matching for IBANs.
+	IBAN BuiltIn = "Iban"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

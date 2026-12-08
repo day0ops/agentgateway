@@ -14,6 +14,7 @@ mod checksum;
 mod context;
 mod credit_card_recognizer;
 mod email_recognizer;
+mod iban_recognizer;
 mod in_aadhaar_recognizer;
 mod in_pan_recognizer;
 mod kr_rrn_recognizer;
@@ -72,6 +73,9 @@ pub static UK_NHS: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static KR_RRN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(kr_rrn_recognizer::KrRrnRecognizer::new()));
+
+pub static IBAN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(iban_recognizer::IbanRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

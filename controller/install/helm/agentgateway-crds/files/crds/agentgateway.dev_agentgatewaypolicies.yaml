@@ -2877,6 +2877,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - Iban
                                         - InAadhaar
                                         - InPan
                                         - KrRrn
@@ -5251,6 +5252,7 @@ spec:
                                         - CaSin
                                         - CreditCard
                                         - Email
+                                        - Iban
                                         - InAadhaar
                                         - InPan
                                         - KrRrn

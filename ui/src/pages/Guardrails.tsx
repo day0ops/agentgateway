@@ -64,7 +64,8 @@ type BuiltinRule =
 	| 'auMedicare'
 	| 'ukNino'
 	| 'ukNhs'
-	| 'krRrn';
+	| 'krRrn'
+	| 'iban';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -167,7 +168,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'auMedicare', label: 'AU Medicare' },
 	{ value: 'ukNino', label: 'UK NINO' },
 	{ value: 'ukNhs', label: 'UK NHS' },
-	{ value: 'krRrn', label: 'KR RRN' }
+	{ value: 'krRrn', label: 'KR RRN' },
+	{ value: 'iban', label: 'IBAN' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

@@ -1388,6 +1388,7 @@ message BackendPolicySpec {
       UK_NINO = 29;
       UK_NHS = 30;
       KR_RRN = 31;
+      IBAN = 32;
     }
 
     message RegexRule {

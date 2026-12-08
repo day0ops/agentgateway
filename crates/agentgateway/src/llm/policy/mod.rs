@@ -1939,6 +1939,7 @@ impl Policy {
 						Builtin::UkNino => &*pii::UK_NINO,
 						Builtin::UkNhs => &*pii::UK_NHS,
 						Builtin::KrRrn => &*pii::KR_RRN,
+						Builtin::Iban => &*pii::IBAN,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2360,6 +2361,8 @@ pub enum Builtin {
 	UkNhs,
 	/// South Korean RRN pattern. Unhyphenated numbers need a nearby keyword.
 	KrRrn,
+	/// IBAN pattern, checked against the country length and checksum.
+	Iban,
 }
 
 #[apply(schema!)]
@@ -3282,6 +3285,16 @@ fn test_apply_prompt_guard_regex_national_ids() {
 			Builtin::KrRrn,
 			"order 9901013234567 shipped",
 			"order 9901013234567 shipped",
+		),
+		(
+			Builtin::Iban,
+			"pay GB82 WEST 1234 5698 7654 32 now",
+			"pay <IBAN> now",
+		),
+		(
+			Builtin::Iban,
+			"pay GB82 WEST 1234 5698 7654 33",
+			"pay GB82 WEST 1234 5698 7654 33",
 		),
 	];
 	for (builtin, input, expected) in cases {

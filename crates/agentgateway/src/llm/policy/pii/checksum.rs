@@ -70,3 +70,22 @@ pub fn verhoeff(value: &str) -> bool {
 		.fold(0, |c, (i, &d)| VERHOEFF_D[c][VERHOEFF_P[i % 8][d as usize]]);
 	!digits.is_empty() && check == 0
 }
+
+/// ISO 7064 mod 97-10 check of an IBAN, ignoring spaces.
+pub fn iban_mod97(value: &str) -> bool {
+	let compact: Vec<u8> = value.bytes().filter(|&b| b != b' ').collect();
+	let Some((head, tail)) = compact.split_at_checked(4) else {
+		return false;
+	};
+	let mut remainder = 0;
+	for &byte in tail.iter().chain(head) {
+		remainder = match byte {
+			b'0'..=b'9' => remainder * 10 + u32::from(byte - b'0'),
+			b'A'..=b'Z' | b'a'..=b'z' => {
+				remainder * 100 + u32::from(byte.to_ascii_uppercase() - b'A') + 10
+			},
+			_ => return false,
+		} % 97;
+	}
+	remainder == 1
+}
