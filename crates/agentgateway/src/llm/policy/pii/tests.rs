@@ -1332,3 +1332,23 @@ fn test_perplexity_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_xai_key_recognizer() {
+	let recognizer = xai_key_recognizer::XaiKeyRecognizer::new();
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("xai-{}", fake(20)),
+			format!("xai-{}Fa", "Fake_-".repeat(12)),
+		],
+	);
+	assert_no_match(
+		&recognizer,
+		&[
+			"xai-grok-beta-model".to_string(),
+			format!("xai-{}", fake(10)),
+			format!("oxai-{}", fake(20)),
+		],
+	);
+}

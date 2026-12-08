@@ -2890,6 +2890,7 @@ spec:
                                         - Ssn
                                         - StripeKey
                                         - Url
+                                        - XaiKey
                                         type: string
                                       type: array
                                     matches:
@@ -5268,6 +5269,7 @@ spec:
                                         - Ssn
                                         - StripeKey
                                         - Url
+                                        - XaiKey
                                         type: string
                                       type: array
                                     matches:

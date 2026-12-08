@@ -1943,6 +1943,7 @@ impl Policy {
 						Builtin::PrivateKey => &*pii::PRIVATE_KEY,
 						Builtin::OpenRouterKey => &*pii::OPENROUTER_KEY,
 						Builtin::PerplexityKey => &*pii::PERPLEXITY_KEY,
+						Builtin::XaiKey => &*pii::XAI_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2372,6 +2373,8 @@ pub enum Builtin {
 	OpenRouterKey,
 	/// Perplexity API key pattern.
 	PerplexityKey,
+	/// xAI API key pattern.
+	XaiKey,
 }
 
 #[apply(schema!)]
@@ -3266,6 +3269,11 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 			format!("pplx-{}", "Fake".repeat(12)),
 			"PERPLEXITY_KEY",
 		),
+		(
+			Builtin::XaiKey,
+			format!("xai-{}", "Fake".repeat(20)),
+			"XAI_KEY",
+		),
 	];
 	for (builtin, secret, label) in cases {
 		let result = Policy::apply_prompt_guard_regex(
@@ -3449,6 +3457,10 @@ fn test_apply_prompt_guard_regex_sk_keys_labelled_by_vendor() {
 #[case::perplexity_key_placeholder(
 	vec![RegexRule::Builtin { builtin: Builtin::PerplexityKey }],
 	"pplx-your-api-key",
+)]
+#[case::xai_key_model_name(
+	vec![RegexRule::Builtin { builtin: Builtin::XaiKey }],
+	"xai-grok-beta-model",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

@@ -68,7 +68,8 @@ type BuiltinRule =
 	| 'jwt'
 	| 'privateKey'
 	| 'openRouterKey'
-	| 'perplexityKey';
+	| 'perplexityKey'
+	| 'xaiKey';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -175,7 +176,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'jwt', label: 'JWT' },
 	{ value: 'privateKey', label: 'Private key' },
 	{ value: 'openRouterKey', label: 'OpenRouter key' },
-	{ value: 'perplexityKey', label: 'Perplexity key' }
+	{ value: 'perplexityKey', label: 'Perplexity key' },
+	{ value: 'xaiKey', label: 'xAI key' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

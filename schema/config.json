@@ -5990,6 +5990,11 @@
           "description": "Perplexity API key pattern.",
           "type": "string",
           "const": "perplexityKey"
+        },
+        {
+          "description": "xAI API key pattern.",
+          "type": "string",
+          "const": "xaiKey"
         }
       ]
     },

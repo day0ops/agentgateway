@@ -122,6 +122,9 @@ const (
 
 	// Default regex matching for Perplexity API keys.
 	PERPLEXITY_KEY BuiltIn = "PerplexityKey"
+
+	// Default regex matching for xAI API keys.
+	XAI_KEY BuiltIn = "XaiKey"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

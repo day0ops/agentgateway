@@ -61,6 +61,7 @@ spec:
                 - PrivateKey
                 - OpenRouterKey
                 - PerplexityKey
+                - XaiKey
               matches:
                 - 'bad.*'
           - webhook:
@@ -266,6 +267,7 @@ output:
                 - builtin: PRIVATE_KEY
                 - builtin: OPENROUTER_KEY
                 - builtin: PERPLEXITY_KEY
+                - builtin: XAI_KEY
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

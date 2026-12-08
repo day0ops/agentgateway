@@ -30,6 +30,7 @@ mod slack_token_recognizer;
 mod stripe_key_recognizer;
 mod url_recognizer;
 mod us_ssn_recognizer;
+mod xai_key_recognizer;
 
 pub static EMAIL: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(EmailRecognizer::new()));
@@ -87,6 +88,9 @@ pub static OPENROUTER_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static PERPLEXITY_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(perplexity_key_recognizer::PerplexityKeyRecognizer::new()));
+
+pub static XAI_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(xai_key_recognizer::XaiKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

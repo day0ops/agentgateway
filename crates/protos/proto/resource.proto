@@ -1392,6 +1392,7 @@ message BackendPolicySpec {
       PRIVATE_KEY = 17;
       OPENROUTER_KEY = 18;
       PERPLEXITY_KEY = 19;
+      XAI_KEY = 20;
     }
 
     message RegexRule {
