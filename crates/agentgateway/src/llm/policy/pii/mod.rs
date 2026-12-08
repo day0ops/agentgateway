@@ -21,6 +21,7 @@ mod numeric;
 mod openai_key_recognizer;
 mod pattern_recognizer;
 mod phone_recognizer;
+mod private_key_recognizer;
 mod recognizer;
 mod recognizer_result;
 mod slack_token_recognizer;
@@ -75,6 +76,9 @@ pub static SLACK_TOKEN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static JWT: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(jwt_recognizer::JwtRecognizer::new()));
+
+pub static PRIVATE_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(private_key_recognizer::PrivateKeyRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

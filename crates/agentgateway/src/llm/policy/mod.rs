@@ -1940,6 +1940,7 @@ impl Policy {
 						Builtin::HuggingFaceToken => &*pii::HUGGINGFACE_TOKEN,
 						Builtin::SlackToken => &*pii::SLACK_TOKEN,
 						Builtin::Jwt => &*pii::JWT,
+						Builtin::PrivateKey => &*pii::PRIVATE_KEY,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2363,6 +2364,8 @@ pub enum Builtin {
 	SlackToken,
 	/// JSON Web Token pattern (JWS or JWE compact form).
 	Jwt,
+	/// PEM or PGP private key block pattern.
+	PrivateKey,
 }
 
 #[apply(schema!)]
@@ -3152,6 +3155,14 @@ fn test_unmarshal_request_with_transformation_policy() {
 	"see https://example.com/u/4155552671/profile ok",
 	"see <URL> ok",
 )]
+#[case::private_key_mention_does_not_hide_email(
+  vec![
+    RegexRule::Builtin { builtin: Builtin::PrivateKey },
+    RegexRule::Builtin { builtin: Builtin::Email },
+  ],
+	"Why does git show -----BEGIN PRIVATE KEY----- in commit 0123456789abcdef0123456789abcdef01234567 of the repo? my email is a@b.co",
+	"Why does git show -----BEGIN PRIVATE KEY----- in commit 0123456789abcdef0123456789abcdef01234567 of the repo? my email is <EMAIL_ADDRESS>",
+)]
 fn test_apply_prompt_guard_regex_mask(
 	#[case] rules: Vec<RegexRule>,
 	#[case] input: &str,
@@ -3229,6 +3240,15 @@ fn test_apply_prompt_guard_regex_mask_secrets() {
 				"FAKEsig0".repeat(5)
 			),
 			"JWT",
+		),
+		(
+			Builtin::PrivateKey,
+			format!(
+				"-----BEGIN {0}-----\n{1}\n-----END {0}-----",
+				"PRIVATE KEY",
+				"FAKE".repeat(16)
+			),
+			"PRIVATE_KEY",
 		),
 	];
 	for (builtin, secret, label) in cases {
@@ -3371,6 +3391,10 @@ fn test_apply_prompt_guard_regex_jwt_inside_gitlab_token() {
 #[case::jwt_header_not_json(
 	vec![RegexRule::Builtin { builtin: Builtin::Jwt }],
 	"eyJxxxxxxxxxxxxxxxxxxxx.yyyyyyyy.zzzzzzzz",
+)]
+#[case::private_key_header_mention(
+	vec![RegexRule::Builtin { builtin: Builtin::PrivateKey }],
+	"What does -----BEGIN RSA PRIVATE KEY----- mean in a file? Please explain.",
 )]
 fn test_apply_prompt_guard_regex_no_match(#[case] rules: Vec<RegexRule>, #[case] input: &str) {
 	let result = Policy::apply_prompt_guard_regex(

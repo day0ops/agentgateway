@@ -3833,6 +3833,7 @@ spec:
                                                         - Jwt
                                                         - OpenAIKey
                                                         - PhoneNumber
+                                                        - PrivateKey
                                                         - SlackToken
                                                         - Ssn
                                                         - StripeKey
@@ -6659,6 +6660,7 @@ spec:
                                                         - Jwt
                                                         - OpenAIKey
                                                         - PhoneNumber
+                                                        - PrivateKey
                                                         - SlackToken
                                                         - Ssn
                                                         - StripeKey
@@ -15661,6 +15663,7 @@ spec:
                                         - Jwt
                                         - OpenAIKey
                                         - PhoneNumber
+                                        - PrivateKey
                                         - SlackToken
                                         - Ssn
                                         - StripeKey
@@ -18036,6 +18039,7 @@ spec:
                                         - Jwt
                                         - OpenAIKey
                                         - PhoneNumber
+                                        - PrivateKey
                                         - SlackToken
                                         - Ssn
                                         - StripeKey

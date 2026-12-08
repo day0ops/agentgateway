@@ -4600,6 +4600,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::Jwt => {
 								llm::policy::Builtin::Jwt
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::PrivateKey => {
+								llm::policy::Builtin::PrivateKey
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

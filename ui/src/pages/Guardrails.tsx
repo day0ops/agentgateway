@@ -65,7 +65,8 @@ type BuiltinRule =
 	| 'gitlabToken'
 	| 'huggingFaceToken'
 	| 'slackToken'
-	| 'jwt';
+	| 'jwt'
+	| 'privateKey';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -169,7 +170,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'gitlabToken', label: 'GitLab token' },
 	{ value: 'huggingFaceToken', label: 'Hugging Face token' },
 	{ value: 'slackToken', label: 'Slack token' },
-	{ value: 'jwt', label: 'JWT' }
+	{ value: 'jwt', label: 'JWT' },
+	{ value: 'privateKey', label: 'Private key' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

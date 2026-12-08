@@ -58,6 +58,7 @@ spec:
                 - HuggingFaceToken
                 - SlackToken
                 - Jwt
+                - PrivateKey
               matches:
                 - 'bad.*'
           - webhook:
@@ -260,6 +261,7 @@ output:
                 - builtin: HUGGINGFACE_TOKEN
                 - builtin: SLACK_TOKEN
                 - builtin: JWT
+                - builtin: PRIVATE_KEY
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

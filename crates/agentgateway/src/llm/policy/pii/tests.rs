@@ -1219,3 +1219,80 @@ fn test_jwt_recognizer() {
 		],
 	);
 }
+
+fn pem(label: &str, body: &str) -> String {
+	format!("-----BEGIN {label}-----\n{body}\n-----END {label}-----")
+}
+
+#[test]
+fn test_private_key_recognizer() {
+	let recognizer = private_key_recognizer::PrivateKeyRecognizer::new();
+	let line = "FAKE".repeat(16);
+	let body = format!("{line}\n{line}");
+	let rsa = pem("RSA PRIVATE KEY", &body);
+	assert_secrets(
+		&recognizer,
+		&[
+			rsa.clone(),
+			pem("PRIVATE KEY", &body),
+			pem("ENCRYPTED PRIVATE KEY", &body),
+			pem("EC PRIVATE KEY", &body),
+			pem("OPENSSH PRIVATE KEY", &body),
+			pem(
+				"RSA PRIVATE KEY",
+				&format!(
+					"Proc-Type: 4,ENCRYPTED\nDEK-Info: AES-256-CBC,{}\n\n{body}",
+					"0A".repeat(16)
+				),
+			),
+			pem(
+				"PGP PRIVATE KEY BLOCK",
+				&format!("Version: Fake\n\n{line}\n=FAKE"),
+			),
+		],
+	);
+
+	let trailing = format!("{rsa}\nthanks");
+	let escaped = pem("PRIVATE KEY", &line).replace('\n', "\\n");
+	let json = format!(r#"{{"private_key": "{escaped}\n"}}"#);
+	let truncated = format!(
+		"-----BEGIN OPENSSH PRIVATE KEY-----\n{line}FAKE\n{}",
+		"FAKE".repeat(10)
+	);
+	let after_mention = format!("-----BEGIN RSA PRIVATE KEY----- starts a key.\n{rsa}");
+	let escaped_truncated = format!("-----BEGIN PRIVATE KEY-----\\r\\n{line}\\r\\n{line}");
+	let after_complete = format!("{rsa}\n{truncated}");
+	let encrypted_truncated = format!(
+		"-----BEGIN RSA PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nDEK-Info: AES-256-CBC,{}\n\n{line}\n{}",
+		"0A".repeat(16),
+		"FAKE".repeat(10)
+	);
+	let pgp_truncated = format!("-----BEGIN PGP PRIVATE KEY BLOCK-----\nVersion: Fake\n\n{line}");
+	assert_spans(
+		&recognizer,
+		&[
+			(&trailing, &[&rsa]),
+			(&json, &[&escaped]),
+			(&truncated, &[&truncated]),
+			(&after_mention, &[&after_mention]),
+			(&escaped_truncated, &[&escaped_truncated]),
+			(&after_complete, &[&rsa, &truncated]),
+			(&encrypted_truncated, &[&encrypted_truncated]),
+			(&pgp_truncated, &[&pgp_truncated]),
+		],
+	);
+
+	assert_no_match(
+		&recognizer,
+		&[
+			"What does -----BEGIN RSA PRIVATE KEY----- mean in a file? Please explain.".to_string(),
+			"Why does git show -----BEGIN PRIVATE KEY----- in commit 0123456789abcdef0123456789abcdef01234567 of the repo? my email is a@b.co".to_string(),
+			"-----BEGIN PRIVATE KEY----- is documented at https://docs.example.com/reference/authentication/private/keys/overview/intro".to_string(),
+			"-----BEGIN RSA PRIVATE KEY-----\n-----END RSA PRIVATE KEY-----".to_string(),
+			format!("-----BEGIN PRIVATE KEY----- Note: see below\n{line}"),
+			format!("-----BEGIN PRIVATE KEY-----\nProc-Type: 4,ENCRYPTED\nthe key was removed, sha {line}"),
+			pem("PUBLIC KEY", &body),
+			pem("CERTIFICATE", &body),
+		],
+	);
+}

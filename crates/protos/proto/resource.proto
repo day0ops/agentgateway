@@ -1389,6 +1389,7 @@ message BackendPolicySpec {
       HUGGINGFACE_TOKEN = 14;
       SLACK_TOKEN = 15;
       JWT = 16;
+      PRIVATE_KEY = 17;
     }
 
     message RegexRule {
