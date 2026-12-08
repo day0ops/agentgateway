@@ -4615,6 +4615,9 @@ fn convert_regex_rules(
 							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::FirecrawlKey => {
 								llm::policy::Builtin::FirecrawlKey
 							},
+							proto::agent::backend_policy_spec::ai::BuiltinRegexRule::AzureCredential => {
+								llm::policy::Builtin::AzureCredential
+							},
 							_ => {
 								diagnostics.add_warning(format!("unknown builtin regex rule value {b}; skipping"));
 								return None;

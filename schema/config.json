@@ -6000,6 +6000,11 @@
           "description": "Firecrawl API key pattern.",
           "type": "string",
           "const": "firecrawlKey"
+        },
+        {
+          "description": "Azure client secret, access key or SAS signature pattern.",
+          "type": "string",
+          "const": "azureCredential"
         }
       ]
     },

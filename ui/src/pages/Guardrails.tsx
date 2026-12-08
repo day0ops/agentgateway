@@ -70,7 +70,8 @@ type BuiltinRule =
 	| 'openRouterKey'
 	| 'perplexityKey'
 	| 'xaiKey'
-	| 'firecrawlKey';
+	| 'firecrawlKey'
+	| 'azureCredential';
 type GuardPhase = 'request' | 'response';
 type GuardObject = NonNullable<LlmGuardrail['request']>[number];
 type GuardKind =
@@ -179,7 +180,8 @@ const builtinOptions: Array<{ value: BuiltinRule; label: string }> = [
 	{ value: 'openRouterKey', label: 'OpenRouter key' },
 	{ value: 'perplexityKey', label: 'Perplexity key' },
 	{ value: 'xaiKey', label: 'xAI key' },
-	{ value: 'firecrawlKey', label: 'Firecrawl key' }
+	{ value: 'firecrawlKey', label: 'Firecrawl key' },
+	{ value: 'azureCredential', label: 'Azure credential' }
 ];
 
 const requestGuardKinds: Array<EnumSelectorOption<GuardKind>> = [

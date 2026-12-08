@@ -63,6 +63,7 @@ spec:
                 - PerplexityKey
                 - XaiKey
                 - FirecrawlKey
+                - AzureCredential
               matches:
                 - 'bad.*'
           - webhook:
@@ -270,6 +271,7 @@ output:
                 - builtin: PERPLEXITY_KEY
                 - builtin: XAI_KEY
                 - builtin: FIRECRAWL_KEY
+                - builtin: AZURE_CREDENTIAL
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

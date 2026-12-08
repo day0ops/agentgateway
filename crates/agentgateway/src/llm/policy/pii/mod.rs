@@ -8,6 +8,7 @@ use crate::llm::policy::pii::recognizer::Recognizer;
 
 mod anthropic_key_recognizer;
 mod aws_access_key_recognizer;
+mod azure_credential_recognizer;
 mod ca_sin_recognizer;
 mod checksum;
 mod credit_card_recognizer;
@@ -95,6 +96,9 @@ pub static XAI_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static FIRECRAWL_KEY: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(firecrawl_key_recognizer::FirecrawlKeyRecognizer::new()));
+
+pub static AZURE_CREDENTIAL: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(azure_credential_recognizer::AzureCredentialRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

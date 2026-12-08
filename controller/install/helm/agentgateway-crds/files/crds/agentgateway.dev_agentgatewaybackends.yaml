@@ -3823,6 +3823,7 @@ spec:
                                                         enum:
                                                         - AnthropicKey
                                                         - AwsAccessKey
+                                                        - AzureCredential
                                                         - CaSin
                                                         - CreditCard
                                                         - Email
@@ -6654,6 +6655,7 @@ spec:
                                                         enum:
                                                         - AnthropicKey
                                                         - AwsAccessKey
+                                                        - AzureCredential
                                                         - CaSin
                                                         - CreditCard
                                                         - Email
@@ -15661,6 +15663,7 @@ spec:
                                         enum:
                                         - AnthropicKey
                                         - AwsAccessKey
+                                        - AzureCredential
                                         - CaSin
                                         - CreditCard
                                         - Email
@@ -18041,6 +18044,7 @@ spec:
                                         enum:
                                         - AnthropicKey
                                         - AwsAccessKey
+                                        - AzureCredential
                                         - CaSin
                                         - CreditCard
                                         - Email

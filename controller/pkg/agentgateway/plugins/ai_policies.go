@@ -284,6 +284,9 @@ func processBuiltinRegexRule(builtin agentgateway.BuiltIn, logger *slog.Logger) 
 	case agentgateway.FIRECRAWL_KEY:
 		v = api.BackendPolicySpec_Ai_FIRECRAWL_KEY
 
+	case agentgateway.AZURE_CREDENTIAL:
+		v = api.BackendPolicySpec_Ai_AZURE_CREDENTIAL
+
 	default:
 		logger.Warn("unknown builtin regex rule", "builtin", builtin)
 	}

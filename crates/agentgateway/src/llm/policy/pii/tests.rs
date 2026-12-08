@@ -1369,3 +1369,57 @@ fn test_firecrawl_key_recognizer() {
 		],
 	);
 }
+
+#[test]
+fn test_azure_credential_recognizer() {
+	let recognizer = azure_credential_recognizer::AzureCredentialRecognizer::new();
+	let storage_key = format!("{}+AStFakeFA==", "Fa+/".repeat(19));
+	assert_secrets(
+		&recognizer,
+		&[
+			format!("Fk-8Q~{}Fake-0", "Fake_~.".repeat(4)),
+			format!("Fak7Q~{}Fak", "Fake_~.".repeat(4)),
+			storage_key.clone(),
+			format!("{}F+ASbAFakeF=", "Fa+/".repeat(8)),
+			format!("{}JQQJ99FA{}FAKEFake", fake(13), fake(4)),
+		],
+	);
+
+	let account_key = format!("AccountKey={}Fa==", "Fa+/k0".repeat(14));
+	let storage = format!(
+		"DefaultEndpointsProtocol=https;AccountName=fake;{account_key};EndpointSuffix=core.windows.net"
+	);
+	let new_account_key = format!("AccountKey={storage_key}");
+	let shared_key = format!("SharedAccessKey={}F=", "Fa+/k0".repeat(7));
+	let service_bus = format!(
+		"Endpoint=sb://fake.servicebus.windows.net/;SharedAccessKeyName=RootManageSharedAccessKey;{shared_key}"
+	);
+	let sig = format!("sig={}%3D", "Fa0%2Bk%2F".repeat(8));
+	let sas = format!("https://fake.blob.core.windows.net/c/b.txt?sp=r&{sig}&se=2030-01-01");
+	// client secrets come in two lengths, so a period after the shorter one is taken with it
+	let short_secret = format!("Fak7Q~{}Fak.", "Fake_~.".repeat(4));
+	let sentence = format!("secret {short_secret} Next");
+	assert_spans(
+		&recognizer,
+		&[
+			(&storage, &[&account_key]),
+			(&new_account_key, &[&new_account_key, &storage_key]),
+			(&service_bus, &[&shared_key]),
+			(&sas, &[&sig]),
+			(&sentence, &[&short_secret]),
+		],
+	);
+
+	assert_no_match(
+		&recognizer,
+		&[
+			"abc8Q~short".to_string(),
+			"sig=abc".to_string(),
+			format!("design={}", fake(12)),
+			"AccountKey=short".to_string(),
+			format!("SharedAccessKeyName={}", fake(12)),
+			"Fa+/".repeat(22),
+			fake(21),
+		],
+	);
+}

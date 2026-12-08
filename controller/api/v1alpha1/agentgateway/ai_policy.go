@@ -128,6 +128,9 @@ const (
 
 	// Default regex matching for Firecrawl API keys.
 	FIRECRAWL_KEY BuiltIn = "FirecrawlKey"
+
+	// Default regex matching for Azure client secrets, access keys and SAS signatures.
+	AZURE_CREDENTIAL BuiltIn = "AzureCredential"
 )
 
 // Action to take if a regex pattern is matched in a request or response.
