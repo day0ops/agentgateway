@@ -1015,3 +1015,42 @@ fn test_pattern_requires_context() {
 	assert!(!results.is_empty());
 	assert!(results.iter().all(|r| r.end <= 300), "{:?}", results.last());
 }
+
+#[test]
+fn test_weighted_sum() {
+	assert_eq!(checksum::weighted_sum(&[1, 2, 3], &[4, 5, 6]), 32);
+	assert_eq!(checksum::weighted_sum(&[], &[1]), 0);
+}
+
+#[test]
+fn test_sg_nric_recognizer() {
+	let recognizer = sg_nric_recognizer::SgNricRecognizer::new();
+	assert_spans(
+		&recognizer,
+		&[
+			("T9912345H", &["T9912345H"]),
+			("T9900001A", &["T9900001A"]),
+			("S1234567D", &["S1234567D"]),
+			("F1234567N", &["F1234567N"]),
+			("G1234567X", &["G1234567X"]),
+			("M1234567K", &["M1234567K"]),
+			("M3960741N", &["M3960741N"]),
+			("my id is t9912345h.", &["t9912345h"]),
+			("(T9912345H) and S1234567D", &["T9912345H", "S1234567D"]),
+			("S1234567A", &[]),
+			("T1234567D", &[]),
+			("F1234567J", &[]),
+			("G1234567N", &[]),
+			("M1234567X", &[]),
+			("M1234567B", &[]),
+			("A1234567D", &[]),
+			("S123456D", &[]),
+			("S12345678D", &[]),
+			("XS1234567D", &[]),
+			("S1234567DX", &[]),
+			("\u{17F}1234567D", &[]),
+			("S1234567\u{212A}", &[]),
+			("S\u{661}\u{662}34567D", &[]),
+		],
+	);
+}

@@ -16,6 +16,7 @@ mod pattern_recognizer;
 mod phone_recognizer;
 mod recognizer;
 mod recognizer_result;
+mod sg_nric_recognizer;
 mod url_recognizer;
 mod us_ssn_recognizer;
 
@@ -36,6 +37,9 @@ pub static CA_SIN: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 
 pub static URL: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
 	Lazy::new(|| Box::new(url_recognizer::UrlRecognizer::new()));
+
+pub static SG_NRIC: Lazy<Box<dyn Recognizer + Sync + Send + 'static>> =
+	Lazy::new(|| Box::new(sg_nric_recognizer::SgNricRecognizer::new()));
 
 #[allow(clippy::borrowed_box)]
 pub fn recognizer(

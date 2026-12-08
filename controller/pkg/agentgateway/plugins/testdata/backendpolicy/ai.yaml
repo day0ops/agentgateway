@@ -48,6 +48,7 @@ spec:
                 - PhoneNumber
                 - Ssn
                 - Url
+                - SgNric
               matches:
                 - 'bad.*'
           - webhook:
@@ -240,6 +241,7 @@ output:
                 - builtin: PHONE_NUMBER
                 - builtin: SSN
                 - builtin: URL
+                - builtin: SG_NRIC
               rejection:
                 body: cmVnZXggcmVqZWN0ZWQgb24gcmVzcG9uc2U=
                 status: 403

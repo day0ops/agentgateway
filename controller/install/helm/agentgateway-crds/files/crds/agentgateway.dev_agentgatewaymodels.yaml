@@ -4234,6 +4234,7 @@ spec:
                                     - CreditCard
                                     - Email
                                     - PhoneNumber
+                                    - SgNric
                                     - Ssn
                                     - Url
                                     type: string
@@ -6548,6 +6549,7 @@ spec:
                                     - CreditCard
                                     - Email
                                     - PhoneNumber
+                                    - SgNric
                                     - Ssn
                                     - Url
                                     type: string

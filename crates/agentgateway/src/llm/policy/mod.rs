@@ -1930,6 +1930,7 @@ impl Policy {
 						Builtin::Email => &*pii::EMAIL,
 						Builtin::CaSin => &*pii::CA_SIN,
 						Builtin::Url => &*pii::URL,
+						Builtin::SgNric => &*pii::SG_NRIC,
 					};
 					let results = pii::recognizer(rec, original_content);
 					if results.is_empty() {
@@ -2333,6 +2334,8 @@ pub enum Builtin {
 	CaSin,
 	/// URL pattern, with a scheme or a www prefix.
 	Url,
+	/// Singapore NRIC and FIN pattern.
+	SgNric,
 }
 
 #[apply(schema!)]
@@ -3193,4 +3196,24 @@ fn test_apply_prompt_guard_regex_reject(#[case] rules: Vec<RegexRule>, #[case] i
 		GuardrailPhase::Request,
 	);
 	assert!(matches!(result, Some(RegexResult::Reject)));
+}
+
+#[test]
+fn test_apply_prompt_guard_regex_national_ids() {
+	let cases = [
+		(Builtin::SgNric, "id T9912345H.", "id <SG_NRIC>."),
+		(Builtin::SgNric, "id S1234567A.", "id S1234567A."),
+	];
+	for (builtin, input, expected) in cases {
+		let rules = RegexRules {
+			action: Action::Mask,
+			rules: vec![RegexRule::Builtin { builtin }],
+		};
+		let masked = match Policy::apply_prompt_guard_regex(input, &rules, GuardrailPhase::Request) {
+			Some(RegexResult::Mask(masked)) => masked,
+			None => input.to_string(),
+			_ => panic!("expected mask or no match for {input:?}"),
+		};
+		assert_eq!(masked, expected, "{input:?}");
+	}
 }

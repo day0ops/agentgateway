@@ -83,6 +83,9 @@ const (
 
 	// Default regex matching for URLs.
 	URL BuiltIn = "Url"
+
+	// Default regex matching for Singapore NRIC and FIN numbers.
+	SG_NRIC BuiltIn = "SgNric"
 )
 
 // Action to take if a regex pattern is matched in a request or response.

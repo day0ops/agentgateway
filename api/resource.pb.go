@@ -1712,18 +1712,20 @@ const (
 	BackendPolicySpec_Ai_EMAIL               BackendPolicySpec_Ai_BuiltinRegexRule = 4
 	BackendPolicySpec_Ai_CA_SIN              BackendPolicySpec_Ai_BuiltinRegexRule = 5
 	BackendPolicySpec_Ai_URL                 BackendPolicySpec_Ai_BuiltinRegexRule = 6
+	BackendPolicySpec_Ai_SG_NRIC             BackendPolicySpec_Ai_BuiltinRegexRule = 23
 )
 
 // Enum value maps for BackendPolicySpec_Ai_BuiltinRegexRule.
 var (
 	BackendPolicySpec_Ai_BuiltinRegexRule_name = map[int32]string{
-		0: "BUILTIN_UNSPECIFIED",
-		1: "SSN",
-		2: "CREDIT_CARD",
-		3: "PHONE_NUMBER",
-		4: "EMAIL",
-		5: "CA_SIN",
-		6: "URL",
+		0:  "BUILTIN_UNSPECIFIED",
+		1:  "SSN",
+		2:  "CREDIT_CARD",
+		3:  "PHONE_NUMBER",
+		4:  "EMAIL",
+		5:  "CA_SIN",
+		6:  "URL",
+		23: "SG_NRIC",
 	}
 	BackendPolicySpec_Ai_BuiltinRegexRule_value = map[string]int32{
 		"BUILTIN_UNSPECIFIED": 0,
@@ -1733,6 +1735,7 @@ var (
 		"EMAIL":               4,
 		"CA_SIN":              5,
 		"URL":                 6,
+		"SG_NRIC":             23,
 	}
 )
 
@@ -20364,7 +20367,7 @@ const file_resource_proto_rawDesc = "" +
 	"\vPolicyPhase\x12\t\n" +
 	"\x05ROUTE\x10\x00\x12\v\n" +
 	"\aGATEWAY\x10\x01B\x06\n" +
-	"\x04kindJ\x04\b\x19\x10\x1a\"\x82y\n" +
+	"\x04kindJ\x04\b\x19\x10\x1a\"\x90y\n" +
 	"\x11BackendPolicySpec\x12D\n" +
 	"\x03a2a\x18\x01 \x01(\v20.agentgateway.dev.resource.BackendPolicySpec.A2aH\x00R\x03a2a\x12l\n" +
 	"\x11inference_routing\x18\x02 \x01(\v2=.agentgateway.dev.resource.BackendPolicySpec.InferenceRoutingH\x00R\x10inferenceRouting\x12Z\n" +
@@ -20391,7 +20394,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x10session_affinity\x18\x14 \x01(\v2<.agentgateway.dev.resource.BackendPolicySpec.SessionAffinityH\x00R\x0fsessionAffinity\x12H\n" +
 	"\vurl_rewrite\x18\x15 \x01(\v2%.agentgateway.dev.resource.UrlRewriteH\x00R\n" +
 	"urlRewrite\x128\n" +
-	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xd7A\n" +
+	"\x05retry\x18\x16 \x01(\v2 .agentgateway.dev.resource.RetryH\x00R\x05retry\x1a\xe5A\n" +
 	"\x02Ai\x12^\n" +
 	"\fprompt_guard\x18\x01 \x01(\v2;.agentgateway.dev.resource.BackendPolicySpec.Ai.PromptGuardR\vpromptGuard\x12Y\n" +
 	"\bdefaults\x18\x02 \x03(\v2=.agentgateway.dev.resource.BackendPolicySpec.Ai.DefaultsEntryR\bdefaults\x12\\\n" +
@@ -20552,7 +20555,7 @@ const file_resource_proto_rawDesc = "" +
 	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01\x1at\n" +
 	"\vRoutesEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12O\n" +
-	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"w\n" +
+	"\x05value\x18\x02 \x01(\x0e29.agentgateway.dev.resource.BackendPolicySpec.Ai.RouteTypeR\x05value:\x028\x01\"\x84\x01\n" +
 	"\x10BuiltinRegexRule\x12\x17\n" +
 	"\x13BUILTIN_UNSPECIFIED\x10\x00\x12\a\n" +
 	"\x03SSN\x10\x01\x12\x0f\n" +
@@ -20561,7 +20564,8 @@ const file_resource_proto_rawDesc = "" +
 	"\x05EMAIL\x10\x04\x12\n" +
 	"\n" +
 	"\x06CA_SIN\x10\x05\x12\a\n" +
-	"\x03URL\x10\x06\"E\n" +
+	"\x03URL\x10\x06\x12\v\n" +
+	"\aSG_NRIC\x10\x17\"E\n" +
 	"\n" +
 	"ActionKind\x12\x16\n" +
 	"\x12ACTION_UNSPECIFIED\x10\x00\x12\b\n" +

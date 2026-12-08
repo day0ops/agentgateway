@@ -5925,6 +5925,11 @@
           "description": "URL pattern, with a scheme or a www prefix.",
           "type": "string",
           "const": "url"
+        },
+        {
+          "description": "Singapore NRIC and FIN pattern.",
+          "type": "string",
+          "const": "sgNric"
         }
       ]
     },

@@ -30,3 +30,8 @@ pub fn luhn(value: &str) -> bool {
 
 	digits > 0 && checksum % 10 == 0
 }
+
+/// Sum of each digit times the weight at the same position.
+pub fn weighted_sum(digits: &[u32], weights: &[u32]) -> u32 {
+	digits.iter().zip(weights).map(|(d, w)| d * w).sum()
+}
